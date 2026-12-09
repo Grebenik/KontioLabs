@@ -19,6 +19,8 @@ site/
 ├── terms.html            Terms of use
 ├── 404.html              Custom error page
 ├── favicon.svg
+├── favicon.ico              (16/32/48, from favicon.svg)
+├── apple-touch-icon.png     (180)
 ├── robots.txt
 ├── sitemap.xml
 ├── staticwebapp.config.json
