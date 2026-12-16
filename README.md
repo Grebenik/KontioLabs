@@ -30,7 +30,10 @@ site/
 
 ## Before / after launch — TODO
 
-- [ ] Set the real **GA4 Measurement ID** — replace every `G-XXXXXXXXXX` in the HTML.
+- [ ] Analytics: none (placeholder GA tag removed 2026-12-16). If GA is ever added, load it
+      only after consent (as Gremlin Games does in `js/analytics.js`) and update the privacy policy.
+- [ ] Blog, Video and Links are empty "coming soon" pages: `noindex`, out of the sitemap and
+      the footer. Fill them, or delete them, before re-listing.
 - [ ] Confirm the **Formspree** form ID (`xdavyzlj`, Kontio Power account) is correct.
 - [ ] When **Financial Freedom** goes live, replace each app's
       `<span class="store-badge is-soon">…</span>` in `index.html` with an
