@@ -9,7 +9,7 @@ SRS.registerTopic({
   id: "russian-500-words",
   group: "Russian - English",
   name: "Russian: 500 Popular Words",
-  description: "The 500 most useful everyday Russian words — pronouns, verbs, adjectives, nouns, and function words — for English-speaking learners building general fluency fast.",
+  description: "The 500 most useful everyday Russian words (pronouns, verbs, adjectives, nouns, and function words) for English-speaking learners building general fluency fast.",
   cards: [
     /* --- Pronouns & question words --- */
     { id: "rw-001", front: "я", back: "I" },

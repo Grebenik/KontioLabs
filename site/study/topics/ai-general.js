@@ -3,7 +3,7 @@ SRS.registerTopic({
   id: "ai-general",
   group: "Technology & Security",
   name: "AI Studies General",
-  description: "Machine learning, deep learning, and large-language-model fundamentals — from gradient descent to RAG and alignment.",
+  description: "Machine learning, deep learning, and large-language-model fundamentals, from gradient descent to RAG and alignment.",
   cards: [
     { id: "ai-001", front: "What is the difference between AI, machine learning and deep learning?", back: "AI is the broad goal of machines doing intelligent tasks. ML is the subset where systems learn patterns from data instead of explicit rules. Deep learning is the subset of ML using many-layered neural networks." },
     { id: "ai-002", front: "Supervised vs unsupervised vs reinforcement learning?", back: "Supervised: learn from labeled examples (classification, regression). Unsupervised: find structure in unlabeled data (clustering, dimensionality reduction). Reinforcement: an agent learns a policy by acting in an environment and receiving rewards." },

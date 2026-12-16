@@ -5,7 +5,7 @@ SRS.registerTopic({
   id: "nist-csf",
   group: "Technology & Security",
   name: "NIST CSF",
-  description: "NIST Cybersecurity Framework 2.0 — Govern, Identify, Protect, Detect, Respond, Recover, plus Tiers, Profiles, and how it maps to other standards.",
+  description: "NIST Cybersecurity Framework 2.0: Govern, Identify, Protect, Detect, Respond, Recover, plus Tiers, Profiles, and how it maps to other standards.",
   cards: [
     { id: "ns-001", front: "What is the NIST Cybersecurity Framework (CSF)?", back: "A voluntary framework of standards, guidelines and best practices from NIST for managing cybersecurity risk, organized into Functions, Categories and Subcategories. It describes outcomes, not prescriptive controls, so any organization can adapt it." },
     { id: "ns-002", front: "What are the six CSF 2.0 Functions?", back: "GOVERN (GV), IDENTIFY (ID), PROTECT (PR), DETECT (DE), RESPOND (RS), RECOVER (RC) — organized at the highest level of abstraction in the Framework Core." },

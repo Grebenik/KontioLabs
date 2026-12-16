@@ -7,7 +7,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Study — Spaced Repetition Flashcards | Kontio Labs</title>
-<meta name="description" content="Free in-browser spaced repetition flashcards from Kontio Labs. Pick a topic, review cards due today, and let the SM-2 algorithm schedule your next review — no account needed.">
+<meta name="description" content="Free in-browser spaced repetition flashcards from Kontio Labs. Pick a topic, review cards due today, and let the SM-2 algorithm schedule your next review. No account needed.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://kontiolabs.com/study/">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16" type="image/x-icon">
@@ -45,17 +45,17 @@
   <main id="main-content">
 
     <h1 class="section-title">Study</h1>
-    <p class="section-lead">Spaced repetition flashcards, right in your browser. Pick a topic to review the cards due today — the SM-2 algorithm schedules each card's next review, and your progress is saved privately on this device.</p>
+    <p class="section-lead">Spaced repetition flashcards, right in your browser. Pick a topic to review the cards due today. The SM-2 algorithm schedules each card's next review, and your progress is saved privately on this device.</p>
 
     <div class="howto-panel">
       <h2 class="howto-title">New here? Here's how it works</h2>
       <div class="howto-grid">
         <div class="howto-step"><span class="howto-num">1</span><div><strong>Pick a topic</strong><p>Choose a deck below and click it to start today's session.</p></div></div>
         <div class="howto-step"><span class="howto-num">2</span><div><strong>Flip the card</strong><p>Read the question, then tap the card (or press Space) to reveal the answer.</p></div></div>
-        <div class="howto-step"><span class="howto-num">3</span><div><strong>Rate yourself honestly</strong><p>Again / Hard / Good / Easy — your answer decides when you'll see that card again.</p></div></div>
+        <div class="howto-step"><span class="howto-num">3</span><div><strong>Rate yourself honestly</strong><p>Again / Hard / Good / Easy: your answer decides when you'll see that card again.</p></div></div>
         <div class="howto-step"><span class="howto-num">4</span><div><strong>Come back daily</strong><p>New cards are capped per day (set the limit below); due reviews queue up on their own.</p></div></div>
       </div>
-      <p class="howto-note">Want to review the whole deck instead of just what's due? Switch to <strong>All cards</strong> inside any session. Progress is saved only on this device/browser — nothing is uploaded.</p>
+      <p class="howto-note">Want to review the whole deck instead of just what's due? Switch to <strong>All cards</strong> inside any session. Progress is saved only on this device and browser. Nothing is uploaded.</p>
     </div>
 
     <div id="storage-warning" class="srs-storage-warning" hidden>
@@ -142,7 +142,7 @@
 
     var footer = el('div', 'topic-card-foot');
     footer.appendChild(el('span', 'topic-cta',
-      stats.due > 0 ? 'Start studying →' : 'All caught up — browse deck →'));
+      stats.due > 0 ? 'Start studying →' : 'All caught up. Browse deck →'));
 
     var reset = el('button', 'topic-reset', 'Reset');
     reset.type = 'button';

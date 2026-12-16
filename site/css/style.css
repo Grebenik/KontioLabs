@@ -243,8 +243,8 @@ aside { min-width: 0; }
    CALLOUT / ALERT BOXES
    ============================================================================= */
 .callout-box {
-  border-left: 4px solid var(--blue); background: var(--blue-pale);
-  border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 0.9rem;
+  border: 1px solid var(--blue); background: var(--blue-pale);
+  border-radius: 8px; padding: 14px 18px; font-size: 0.9rem;
   color: var(--navy); margin: 16px 0;
 }
 .callout-box.green { border-color: var(--green); background: var(--green-light); color: #064e3b; }
@@ -418,3 +418,8 @@ footer {
   .app-grid { grid-template-columns: 1fr; }
   .app-features { grid-template-columns: 1fr; }
 }
+
+/* Readable measure and line breaks (Impeccable, 2026-12-16) */
+.article-body p, .article-body li, .content-card p, .content-card li { max-width: 62ch; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }

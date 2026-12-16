@@ -9,7 +9,7 @@ SRS.registerTopic({
   id: "russian-500-nouns",
   group: "Russian - English",
   name: "Russian: 500 Nouns",
-  description: "500 Russian nouns across household, nature, animals, professions, places, technology, science, food, and more — for English-speaking learners of Russian.",
+  description: "500 Russian nouns across household, nature, animals, professions, places, technology, science, food, and more, for English-speaking learners of Russian.",
   cards: [
     /* --- Household & furniture --- */
     { id: "ro-001", front: "скатерть", back: "tablecloth" },
