@@ -22,7 +22,13 @@
     'lessons/lesson-09.js',
     'lessons/lesson-10.js',
     'lessons/lesson-11.js',
-    'lessons/lesson-12.js'
+    'lessons/lesson-12.js',
+    'lessons/lesson-13.js',
+    'lessons/lesson-14.js',
+    'lessons/lesson-15.js',
+    'lessons/lesson-16.js',
+    'lessons/lesson-17.js',
+    'lessons/lesson-18.js'
   ];
 
   C.load = function (done) {

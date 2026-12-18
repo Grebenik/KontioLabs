@@ -1,0 +1,77 @@
+/* Finnish course, lesson 13. See lesson-01.js for the format. */
+FiCourse.addLesson({
+  n: 13,
+  title: 'Ravintolassa',
+  titleEn: 'At the restaurant',
+  summary: 'ordering a meal, diets and allergies, asking for the bill, the polite "I would".',
+  scene: 'An evening in March. Your team has finished a big project, so your manager Jussi takes you and Anna out to dinner to celebrate. The company is paying.',
+  cast: [
+    ['Tarjoilija', 'the waiter'],
+    ['Jussi', 'your manager'],
+    ['Anna', 'your colleague']
+  ],
+  dialogue: [
+    ['Tarjoilija', 'Hyvää iltaa! Onko teillä pöytävaraus?', 'Good evening! Do you have a reservation?'],
+    ['Jussi', 'On, nimellä Laine. Kolme henkeä.', 'Yes, under the name Laine. Three people.'],
+    ['Tarjoilija', 'Olkaa hyvä, tässä on pöytänne. Tässä ovat ruokalistat.', 'Here you are, this is your table. Here are the menus.'],
+    ['Anna', 'Tänään juhlitaan! Projekti valmistui ajallaan.', 'Tonight we celebrate! The project was finished on time.'],
+    ['@', 'Ja budjetissa. Se on harvinaista.', 'And on budget. That\'s rare.'],
+    ['Jussi', 'Valitkaa, mitä haluatte. Firma tarjoaa.', 'Order whatever you like. The company is paying.'],
+    ['Tarjoilija', 'Saako olla jotain juotavaa?', 'Can I get you something to drink?'],
+    ['Anna', 'Minulle lasi valkoviiniä, kiitos.', 'A glass of white wine for me, please.'],
+    ['@', 'Ottaisin kivennäisvettä.', 'I\'d like sparkling water.'],
+    ['Tarjoilija', 'Entä mitä saisi olla ruoaksi?', 'And what would you like to eat?'],
+    ['@', 'Mikä on päivän kala?', 'What\'s the fish of the day?'],
+    ['Tarjoilija', 'Paistettua kuhaa, perunamuusia ja voikastiketta.', 'Fried pikeperch with mashed potatoes and butter sauce.'],
+    ['@', 'Kuulostaa hyvältä. Ottaisin sen.', 'That sounds good. I\'ll have that.'],
+    ['Anna', 'Onko poronkäristys gluteeniton?', 'Is the sautéed reindeer gluten-free?'],
+    ['Tarjoilija', 'On, ja sen saa myös laktoosittomana.', 'Yes, and you can have it lactose-free too.'],
+    ['Anna', 'Hienoa, sitten otan sen.', 'Great, then I\'ll have that.'],
+    ['Jussi', 'Minulle pihvi puolikypsänä, kiitos.', 'A steak for me, medium, please.'],
+    ['Tarjoilija', 'Maistuiko?', 'Did you enjoy your meal?'],
+    ['@', 'Erittäin hyvin. Kuha oli herkullista.', 'Very much. The pikeperch was delicious.'],
+    ['Tarjoilija', 'Saako olla jälkiruokaa tai kahvia?', 'Would you like dessert or coffee?'],
+    ['Anna', 'Kahvia, tietysti!', 'Coffee, of course!'],
+    ['Jussi', 'Saisimmeko laskun, kiitos?', 'Could we have the bill, please?'],
+    ['Jussi', 'Kiitos teille molemmille hyvästä työstä. Kippis!', 'Thank you both for your good work. Cheers!'],
+    ['@', 'Kippis!', 'Cheers!']
+  ],
+  vocab: [
+    ['ravintola', 'restaurant'],
+    ['pöytävaraus', 'table reservation'],
+    ['nimellä Laine', 'under the name Laine'],
+    ['kolme henkeä', 'three people (when booking)'],
+    ['ruokalista', 'menu'],
+    ['juhlia', 'to celebrate'],
+    ['valmistua', 'to be finished; to graduate'],
+    ['ajallaan', 'on time'],
+    ['harvinainen', 'rare'],
+    ['Firma tarjoaa.', 'The company is paying.'],
+    ['juotava', 'something to drink'],
+    ['lasi', 'glass'],
+    ['valkoviini', 'white wine'],
+    ['kivennäisvesi', 'sparkling (mineral) water'],
+    ['Ottaisin...', 'I\'d like... / I\'ll have...'],
+    ['päivän kala', 'fish of the day'],
+    ['kuha', 'pikeperch, zander'],
+    ['perunamuusi', 'mashed potatoes'],
+    ['kastike', 'sauce'],
+    ['gluteeniton', 'gluten-free'],
+    ['laktoositon', 'lactose-free'],
+    ['pihvi', 'steak'],
+    ['puolikypsä', 'medium (cooked)'],
+    ['Maistuiko?', 'Did you enjoy it? (asked about food)'],
+    ['lasku', 'bill, check; invoice'],
+    ['molemmat', 'both']
+  ],
+  posters: [
+    { title: 'I would: ottaisin', rows: [['Ottaisin kahvin.', 'I\'d have a coffee.'], ['Haluaisin...', 'I would like...'], ['Saisinko...?', 'Could I have...?'], ['Voisitko...?', 'Could you...?'], ['Saisimmeko laskun?', 'Could we have the bill?']] },
+    { title: 'On the menu', rows: [['liha', 'meat'], ['kala', 'fish'], ['kana', 'chicken'], ['kasvisruoka', 'vegetarian dish'], ['keitto', 'soup'], ['salaatti', 'salad']] },
+    { title: 'Diets', rows: [['gluteeniton', 'gluten-free'], ['laktoositon', 'lactose-free'], ['maidoton', 'dairy-free'], ['vegaaninen', 'vegan'], ['Olen allerginen pähkinöille.', 'I\'m allergic to nuts.']] }
+  ],
+  role: {
+    task: 'Order a meal and a drink, then ask for the bill.',
+    fi: 'Hyvää iltaa! Ottaisin kivennäisvettä ja päivän kalan. Onko se gluteenitonta? Kiitos, se oli herkullista. Saisinko laskun?',
+    en: 'Good evening! I\'d like sparkling water and the fish of the day. Is it gluten-free? Thank you, it was delicious. Could I have the bill?'
+  }
+});
