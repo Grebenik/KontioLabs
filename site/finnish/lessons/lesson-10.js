@@ -1,0 +1,76 @@
+/* Finnish course, lesson 10. See lesson-01.js for the format. */
+FiCourse.addLesson({
+  n: 10,
+  title: 'Syntymäpäivät',
+  titleEn: 'A birthday party',
+  summary: 'birthdays, presents, ages and dates, family, cake.',
+  scene: 'A dark evening in November. Sara is turning twenty-five and has invited friends to her apartment. You bring a present, and you meet her younger sister Lotta.',
+  cast: [
+    ['Sara', 'the birthday girl'],
+    ['Lotta', 'Sara\'s younger sister'],
+    ['Mikko', 'your friend, who is always hungry'],
+    ['Kaikki', 'everyone, singing together']
+  ],
+  dialogue: [
+    ['Sara', 'Tervetuloa! Ihanaa, että pääsit tulemaan.', 'Welcome! Lovely that you could come.'],
+    ['@', 'Hyvää syntymäpäivää, Sara! Tässä on pieni lahja.', 'Happy birthday, Sara! Here\'s a little present.'],
+    ['Sara', 'Kiitos! Saanko avata sen nyt?', 'Thank you! May I open it now?'],
+    ['@', 'Totta kai.', 'Of course.'],
+    ['Sara', 'Kirja Suomen historiasta! Täydellinen!', 'A book on the history of Finland! Perfect!'],
+    ['Sara', 'Tässä on siskoni Lotta.', 'This is my sister Lotta.'],
+    ['Lotta', 'Hei! Sinä olet varmaan {name}. Sara on puhunut sinusta paljon.', 'Hi! You must be {name}. Sara has told me a lot about you.'],
+    ['@', 'Hei, Lotta! Kuinka vanha Sara nyt on?', 'Hi, Lotta! How old is Sara now?'],
+    ['Lotta', 'Kaksikymmentäviisi. Minä olen kaksi vuotta nuorempi.', 'Twenty-five. I\'m two years younger.'],
+    ['@', 'Milloin sinulla on syntymäpäivä?', 'When is your birthday?'],
+    ['Lotta', 'Kolmantena maaliskuuta. Entä sinulla?', 'On the third of March. And yours?'],
+    ['@', 'Minun syntymäpäiväni on kesäkuussa, juhannuksen aikaan.', 'My birthday is in June, around Midsummer.'],
+    ['Mikko', 'Hei kaikki! Nyt lauletaan!', 'Hey everyone! Now we sing!'],
+    ['Kaikki', 'Paljon onnea vaan, paljon onnea vaan, paljon onnea Sara, paljon onnea vaan!', 'Happy birthday to you, happy birthday to you, happy birthday dear Sara, happy birthday to you!'],
+    ['Sara', 'Kiitos! Nyt syödään kakkua.', 'Thank you! Now let\'s have some cake.'],
+    ['Lotta', 'Sara leipoi täytekakun itse. Siinä on mansikoita ja kermaa.', 'Sara baked the layer cake herself. It has strawberries and cream.'],
+    ['@', 'Se näyttää herkulliselta.', 'It looks delicious.'],
+    ['Mikko', 'Saanko toisen palan?', 'Can I have a second piece?'],
+    ['Sara', 'Mikko, et ole vielä syönyt ensimmäistäkään!', 'Mikko, you haven\'t even eaten the first one yet!'],
+    ['Mikko', 'Minä suunnittelen etukäteen.', 'I like to plan ahead.'],
+    ['@', 'Mikko on aina nälkäinen.', 'Mikko is always hungry.'],
+    ['Sara', 'Kiitos, että tulitte. Tämä on paras syntymäpäivä!', 'Thank you for coming. This is the best birthday ever!']
+  ],
+  vocab: [
+    ['syntymäpäivä', 'birthday'],
+    ['Hyvää syntymäpäivää!', 'Happy birthday!'],
+    ['lahja', 'present, gift'],
+    ['avata', 'to open'],
+    ['historia', 'history'],
+    ['täydellinen', 'perfect'],
+    ['sisko', 'sister'],
+    ['veli', 'brother'],
+    ['Kuinka vanha hän on?', 'How old is he / she?'],
+    ['nuorempi', 'younger'],
+    ['vanhempi', 'older'],
+    ['maaliskuu', 'March'],
+    ['kolmantena maaliskuuta', 'on the third of March'],
+    ['laulaa', 'to sing'],
+    ['Paljon onnea!', 'Happy birthday! / Congratulations!'],
+    ['kakku', 'cake'],
+    ['leipoa', 'to bake'],
+    ['täytekakku', 'layer cake (with cream filling)'],
+    ['kerma', 'cream'],
+    ['näyttää herkulliselta', 'to look delicious'],
+    ['pala', 'piece, slice'],
+    ['ensimmäinen', 'first'],
+    ['toinen', 'second; other'],
+    ['suunnitella', 'to plan'],
+    ['etukäteen', 'in advance'],
+    ['nälkäinen', 'hungry']
+  ],
+  posters: [
+    { title: 'The months', rows: [['tammikuu, helmikuu', 'January, February'], ['maaliskuu, huhtikuu', 'March, April'], ['toukokuu, kesäkuu', 'May, June'], ['heinäkuu, elokuu', 'July, August'], ['syyskuu, lokakuu', 'September, October'], ['marraskuu, joulukuu', 'November, December']] },
+    { title: 'Dates and ages', rows: [['ensimmäinen, toinen, kolmas', 'first, second, third'], ['kolmantena maaliskuuta', 'on 3 March'], ['Olen 25-vuotias.', 'I am 25 years old.'], ['Kuinka vanha olet?', 'How old are you?']] },
+    { title: 'Younger, older, better', rows: [['nuori → nuorempi', 'young → younger'], ['vanha → vanhempi', 'old → older'], ['iso → isompi', 'big → bigger'], ['pieni → pienempi', 'small → smaller'], ['hyvä → parempi', 'good → better']] }
+  ],
+  role: {
+    task: 'Wish someone a happy birthday and ask about their birthday.',
+    fi: 'Hyvää syntymäpäivää! Tässä on pieni lahja. Kuinka vanha olet nyt? Minun syntymäpäiväni on kesäkuussa.',
+    en: 'Happy birthday! Here\'s a little present. How old are you now? My birthday is in June.'
+  }
+});

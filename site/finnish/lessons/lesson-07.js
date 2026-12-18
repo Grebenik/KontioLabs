@@ -1,0 +1,76 @@
+/* Finnish course, lesson 7. See lesson-01.js for the format. */
+FiCourse.addLesson({
+  n: 7,
+  title: 'Lääkärissä',
+  titleEn: 'At the doctor',
+  summary: 'a visit to the health center, symptoms, the body, a doctor\'s advice.',
+  scene: 'An August morning. Since the weekend you have had a cough and a fever, so you have booked a time at the local health center. The doctor, Dr. Nieminen, speaks to you with the polite "te".',
+  cast: [
+    ['Hoitaja', 'the nurse at the reception desk'],
+    ['Lääkäri', 'Dr. Nieminen']
+  ],
+  dialogue: [
+    ['Hoitaja', 'Huomenta. Miten voin auttaa?', 'Morning. How can I help?'],
+    ['@', 'Huomenta. Minulla on aika lääkärille kello yhdeksän. Nimeni on {name}.', 'Morning. I have an appointment with the doctor at nine. My name is {name}.'],
+    ['Hoitaja', 'Kiitos. Istukaa hetki odotushuoneessa. Lääkäri kutsuu teidät pian.', 'Thank you. Please take a seat in the waiting room. The doctor will call you soon.'],
+    ['Lääkäri', '{name}? Olkaa hyvä, tulkaa sisään. Mikä teitä vaivaa?', '{name}? Please come in. What seems to be the trouble?'],
+    ['@', 'Minulla on kova yskä, ja kurkkuun sattuu.', 'I have a bad cough, and my throat hurts.'],
+    ['Lääkäri', 'Milloin oireet alkoivat?', 'When did the symptoms start?'],
+    ['@', 'Lauantaina. Sunnuntaina minulla oli myös kuumetta.', 'On Saturday. On Sunday I had a fever too.'],
+    ['Lääkäri', 'Kuinka korkea kuume oli?', 'How high was the fever?'],
+    ['@', 'Kolmekymmentäkahdeksan ja puoli astetta.', 'Thirty-eight and a half degrees.'],
+    ['Lääkäri', 'Onko teillä päänsärkyä?', 'Do you have a headache?'],
+    ['@', 'Vähän. Ja olen hyvin väsynyt.', 'A little. And I\'m very tired.'],
+    ['Lääkäri', 'Avatkaa suu, olkaa hyvä. Sanokaa "aa".', 'Open your mouth, please. Say "ah".'],
+    ['@', 'Aaa...', 'Aaah...'],
+    ['Lääkäri', 'Kurkku on punainen. Kuuntelen vielä keuhkot. Hengittäkää syvään.', 'Your throat is red. I\'ll listen to your lungs as well. Breathe in deeply.'],
+    ['Lääkäri', 'Keuhkot kuulostavat hyviltä. Teillä on tavallinen flunssa.', 'Your lungs sound fine. You have an ordinary cold.'],
+    ['@', 'Hyvä kuulla. Tarvitsenko lääkettä?', 'Good to hear. Do I need any medicine?'],
+    ['Lääkäri', 'Antibiootteja ette tarvitse. Levätkää kotona pari päivää ja juokaa paljon.', 'You don\'t need antibiotics. Rest at home for a couple of days and drink plenty.'],
+    ['Lääkäri', 'Apteekista saa kuumelääkettä ilman reseptiä.', 'You can buy fever medicine at the pharmacy without a prescription.'],
+    ['@', 'Voinko mennä töihin huomenna?', 'Can I go to work tomorrow?'],
+    ['Lääkäri', 'Ette vielä. Kirjoitan teille kolme päivää sairauslomaa.', 'Not yet. I\'ll write you three days of sick leave.'],
+    ['@', 'Kiitos, tohtori.', 'Thank you, doctor.'],
+    ['Lääkäri', 'Jos olo ei parane viikossa, tulkaa uudestaan.', 'If you don\'t feel better within a week, come back.'],
+    ['@', 'Selvä. Näkemiin!', 'All right. Goodbye!'],
+    ['Lääkäri', 'Näkemiin, ja pikaista paranemista!', 'Goodbye, and get well soon!']
+  ],
+  vocab: [
+    ['terveysasema', 'health center'],
+    ['lääkäri', 'doctor'],
+    ['aika lääkärille', 'an appointment with the doctor'],
+    ['odotushuone', 'waiting room'],
+    ['Mikä teitä vaivaa?', 'What seems to be the trouble? (polite)'],
+    ['yskä', 'cough'],
+    ['kurkku', 'throat'],
+    ['sattua', 'to hurt'],
+    ['oire', 'symptom'],
+    ['kuume', 'fever'],
+    ['aste', 'degree'],
+    ['päänsärky', 'headache'],
+    ['väsynyt', 'tired'],
+    ['suu', 'mouth'],
+    ['keuhkot', 'lungs'],
+    ['hengittää', 'to breathe'],
+    ['flunssa', 'a cold, the flu'],
+    ['lääke', 'medicine'],
+    ['levätä', 'to rest'],
+    ['apteekki', 'pharmacy'],
+    ['resepti', 'prescription'],
+    ['sairausloma', 'sick leave'],
+    ['Olo paranee.', 'I\'m feeling better.'],
+    ['uudestaan', 'again'],
+    ['Näkemiin!', 'Goodbye! (formal)'],
+    ['Pikaista paranemista!', 'Get well soon!']
+  ],
+  posters: [
+    { title: 'The body', rows: [['pää', 'head'], ['kurkku', 'throat'], ['käsi', 'hand, arm'], ['jalka', 'foot, leg'], ['vatsa', 'stomach'], ['selkä', 'back']] },
+    { title: 'How do you feel?', rows: [['Minulla on kuumetta.', 'I have a fever.'], ['Minulla on yskä.', 'I have a cough.'], ['Päätä särkee.', 'I have a headache.'], ['Vatsaan sattuu.', 'My stomach hurts.'], ['Olen kipeä.', 'I\'m ill.']] },
+    { title: 'Polite instructions', rows: [['Avatkaa suu.', 'Open your mouth.'], ['Hengittäkää syvään.', 'Breathe in deeply.'], ['Levätkää.', 'Rest.'], ['Juokaa paljon.', 'Drink plenty.'], ['Tulkaa uudestaan.', 'Come back again.']] }
+  ],
+  role: {
+    task: 'Tell the doctor what is wrong.',
+    fi: 'Minulla on kova yskä, ja kurkkuun sattuu. Eilen minulla oli kuumetta. Olen hyvin väsynyt.',
+    en: 'I have a bad cough, and my throat hurts. Yesterday I had a fever. I\'m very tired.'
+  }
+});

@@ -11,8 +11,18 @@
   /* Lesson files, in order. A new lesson = new file here AND a line in
      study/topics/manifest.js (so its words become a flashcard deck). */
   C.files = [
-    'lessons/lesson-01.js', 'lessons/lesson-02.js', 'lessons/lesson-03.js',
-    'lessons/lesson-04.js', 'lessons/lesson-05.js', 'lessons/lesson-06.js'
+    'lessons/lesson-01.js',
+    'lessons/lesson-02.js',
+    'lessons/lesson-03.js',
+    'lessons/lesson-04.js',
+    'lessons/lesson-05.js',
+    'lessons/lesson-06.js',
+    'lessons/lesson-07.js',
+    'lessons/lesson-08.js',
+    'lessons/lesson-09.js',
+    'lessons/lesson-10.js',
+    'lessons/lesson-11.js',
+    'lessons/lesson-12.js'
   ];
 
   C.load = function (done) {

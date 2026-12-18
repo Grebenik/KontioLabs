@@ -30,7 +30,7 @@ site/
 
 ## Learn Finnish (Lozanov method)
 
-`site/finnish/` is a six-lesson Finnish story course that follows Georgi Lozanov's
+`site/finnish/` is a twelve-lesson Finnish story course that follows Georgi Lozanov's
 Suggestopedia cycle: role, dialogue, active concert, passive concert, practice, review.
 Browser only: speech is the Web Speech API (`fi-FI` voice), music is generated with
 Web Audio (`music.js`), progress is in localStorage key `fi_course`.

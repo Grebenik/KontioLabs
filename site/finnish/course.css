@@ -156,3 +156,4 @@
 }
 .fi-section h3 { font-size: 1.02rem; font-weight: 800; color: var(--navy); margin: 18px 0 6px; }
 .fi-phase h3 { font-size: 1rem; font-weight: 800; color: var(--navy); margin: 18px 0 6px; }
+.fi-section, #steps { scroll-margin-top: 84px; }

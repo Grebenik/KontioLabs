@@ -1,0 +1,75 @@
+/* Finnish course, lesson 12. See lesson-01.js for the format. */
+FiCourse.addLesson({
+  n: 12,
+  title: 'Talvi',
+  titleEn: 'Winter',
+  summary: 'skiing in deep frost, comparing things, looking back on the year and making plans.',
+  scene: 'A clear, freezing Sunday in February. Mikko and Sara take you cross-country skiing on the trails at Paloheinä, on the northern edge of Helsinki. Almost a year has passed since you stepped off the train.',
+  cast: [
+    ['Mikko', 'your friend, with a thermos'],
+    ['Sara', 'your friend, a confident skier']
+  ],
+  dialogue: [
+    ['Sara', 'Brr! Kuinka kylmä tänään on?', 'Brr! How cold is it today?'],
+    ['Mikko', 'Viisitoista astetta pakkasta. Tämä on talven kylmin päivä.', 'Fifteen degrees below zero. This is the coldest day of the winter.'],
+    ['@', 'Onneksi minulla on lämpimät vaatteet: kaksi villapaitaa, villasukat ja lapaset.', 'Luckily I have warm clothes: two wool sweaters, wool socks and mittens.'],
+    ['Sara', 'Milloin hiihdit viimeksi?', 'When did you last ski?'],
+    ['@', 'Lapsena {cityIne}. Siitä on kauan.', 'As a child, in {city}. That was a long time ago.'],
+    ['Mikko', 'Ei hätää. Hiihtäminen on kuin pyöräily, sitä ei unohda.', 'No worries. Skiing is like riding a bike, you never forget.'],
+    ['@', 'Apua! Kaaduin taas!', 'Help! I fell over again!'],
+    ['Sara', 'Ei se mitään. Anna kätesi, minä autan.', 'Never mind. Give me your hand, I\'ll help you.'],
+    ['@', 'Kiitos. Onneksi lumi on pehmeää.', 'Thanks. Luckily the snow is soft.'],
+    ['Mikko', 'Hiihdetään vielä tuon mäen päälle. Sieltä näkee koko metsän.', 'Let\'s ski up to the top of that hill. You can see the whole forest from there.'],
+    ['@', 'Vau. Kaikki on valkoista ja hiljaista.', 'Wow. Everything is white and quiet.'],
+    ['Sara', 'Talvella Suomi on kuin satu.', 'In winter Finland is like a fairy tale.'],
+    ['@', 'Kesä oli kaunis, mutta talvi on vielä kauniimpi.', 'The summer was beautiful, but the winter is even more beautiful.'],
+    ['Mikko', 'Muistatko, kun tulit Helsinkiin toukokuussa? Sanoit, että täällä on kylmä!', 'Remember when you came to Helsinki in May? You said it was cold here!'],
+    ['@', 'En tiennyt silloin mitään.', 'I didn\'t know anything back then.'],
+    ['Sara', 'Nyt olet oikea helsinkiläinen.', 'Now you\'re a real Helsinki local.'],
+    ['@', 'Ehkä. Minulla on täällä koti, työ ja parhaat ystävät.', 'Maybe. I have a home here, a job and the best friends.'],
+    ['Mikko', 'Mitä aiot tehdä keväällä?', 'What are you planning to do in the spring?'],
+    ['@', 'Aion opetella purjehtimaan. Ja kesällä tulen taas mökille, jos saan kutsun.', 'I\'m going to learn to sail. And in the summer I\'ll come to the cottage again, if I\'m invited.'],
+    ['Mikko', 'Sinulla on aina kutsu.', 'You\'re always invited.'],
+    ['Sara', 'Nyt juodaan kahvia. Minulla on termospullo ja korvapuusteja.', 'Now let\'s have coffee. I have a thermos and cinnamon buns.'],
+    ['@', 'Tietysti! Kahvista ei luovuta koskaan.', 'Of course! You never give up coffee.']
+  ],
+  vocab: [
+    ['talvi', 'winter'],
+    ['kylmin', 'the coldest'],
+    ['vaatteet', 'clothes'],
+    ['villasukat', 'wool socks'],
+    ['lapaset', 'mittens'],
+    ['hiihtää', 'to ski (cross-country)'],
+    ['viimeksi', 'last time'],
+    ['lapsena', 'as a child'],
+    ['Ei hätää.', 'No worries.'],
+    ['pyöräily', 'cycling'],
+    ['unohtaa', 'to forget'],
+    ['kaatua', 'to fall over'],
+    ['Apua!', 'Help!'],
+    ['Ei se mitään.', 'Never mind. / That\'s OK.'],
+    ['lumi', 'snow'],
+    ['pehmeä', 'soft'],
+    ['mäki', 'hill'],
+    ['metsä', 'forest'],
+    ['hiljainen', 'quiet'],
+    ['satu', 'fairy tale'],
+    ['kauniimpi', 'more beautiful'],
+    ['helsinkiläinen', 'a person from Helsinki'],
+    ['aikoa', 'to intend, to plan'],
+    ['kevät', 'spring'],
+    ['opetella', 'to learn (a skill)'],
+    ['purjehtia', 'to sail'],
+    ['termospullo', 'thermos flask']
+  ],
+  posters: [
+    { title: 'Cold, colder, coldest', rows: [['kylmä, kylmempi, kylmin', 'cold, colder, coldest'], ['kaunis, kauniimpi, kaunein', 'beautiful, more, most beautiful'], ['hyvä, parempi, paras', 'good, better, best'], ['iso, isompi, isoin', 'big, bigger, biggest']] },
+    { title: 'The seasons', rows: [['kevät → keväällä', 'spring → in spring'], ['kesä → kesällä', 'summer → in summer'], ['syksy → syksyllä', 'autumn → in autumn'], ['talvi → talvella', 'winter → in winter']] },
+    { title: 'Plans: no future tense', rows: [['Aion opetella purjehtimaan.', 'I\'m going to learn to sail.'], ['Huomenna menen töihin.', 'Tomorrow I\'ll go to work.'], ['Ensi kesänä tulen mökille.', 'Next summer I\'ll come to the cottage.'], ['Mitä aiot tehdä?', 'What are you planning to do?']] }
+  ],
+  role: {
+    task: 'Look back on your year and say what you plan next.',
+    fi: 'Muutin Helsinkiin viime keväänä. Nyt minulla on koti, työ ja hyviä ystäviä. Keväällä aion opetella purjehtimaan.',
+    en: 'I moved to Helsinki last spring. Now I have a home, a job and good friends. In the spring I\'m going to learn to sail.'
+  }
+});
