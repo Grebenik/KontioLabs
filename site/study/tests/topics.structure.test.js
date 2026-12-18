@@ -29,6 +29,8 @@ function loadScriptIntoSandbox(absPath) {
 }
 
 loadScriptIntoSandbox(path.join(studyDir, 'srs.js'));
+/* The Finnish course lessons register their decks through FiCourse.addLesson(). */
+loadScriptIntoSandbox(path.join(studyDir, '..', 'finnish', 'register.js'));
 loadScriptIntoSandbox(path.join(topicsDir, 'manifest.js'));
 
 const manifest = sandbox.SRS.manifest;

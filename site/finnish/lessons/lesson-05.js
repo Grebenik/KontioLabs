@@ -1,0 +1,77 @@
+/* Finnish course, lesson 5. See lesson-01.js for the format. */
+FiCourse.addLesson({
+  n: 5,
+  title: 'Kauppatorilla',
+  titleEn: 'At the Market Square',
+  summary: 'shopping at the market, quantities and prices, food, plans for Midsummer.',
+  scene: 'A sunny Saturday in June. Anna shows you the Market Square by the harbor, where the stalls sell strawberries, new potatoes and fresh fish. Midsummer is two weeks away.',
+  cast: [
+    ['Anna', 'your colleague'],
+    ['Myyjä', 'a berry seller'],
+    ['Kalakauppias', 'a fish seller']
+  ],
+  dialogue: [
+    ['Anna', 'Tämä on Kauppatori. Täällä myydään kalaa, marjoja ja vihanneksia.', 'This is the Market Square. They sell fish, berries and vegetables here.'],
+    ['@', 'Miten värikästä! Katso noita mansikoita!', 'How colorful! Look at those strawberries!'],
+    ['Anna', 'Kesäkuun lopussa kotimaiset mansikat ovat parhaimmillaan.', 'At the end of June, Finnish strawberries are at their best.'],
+    ['Myyjä', 'Päivää! Maistakaa, ne ovat tosi makeita.', 'Hello! Have a taste, they\'re really sweet.'],
+    ['@', 'Mmm, todella makeita! Paljonko litra maksaa?', 'Mmm, really sweet! How much is a liter?'],
+    ['Myyjä', 'Litra maksaa kuusi euroa. Kaksi litraa saa kymmenellä.', 'A liter costs six euros. You can have two liters for ten.'],
+    ['@', 'Otan kaksi litraa.', 'I\'ll take two liters.'],
+    ['Myyjä', 'Kiitos. Tarvitsetteko pussin?', 'Thank you. Do you need a bag?'],
+    ['@', 'Ei kiitos, minulla on kassi.', 'No thanks, I have a shopping bag.'],
+    ['Anna', 'Ostetaanko myös uusia perunoita? Ne ovat kesän herkkua.', 'Shall we buy some new potatoes too? They\'re a summer treat.'],
+    ['@', 'Ostetaan. Voita ja tilliä päälle, ja vähän silliä.', 'Let\'s. Butter and dill on top, and a little herring.'],
+    ['Anna', 'Juuri niin! Perinteistä juhannusruokaa.', 'Exactly! Traditional Midsummer food.'],
+    ['@', 'Juhannukseen on enää kaksi viikkoa. Mitä sinä teet juhannuksena?', 'Midsummer is only two weeks away. What are you doing for Midsummer?'],
+    ['Anna', 'Menen perheen kanssa mökille. Entä sinä?', 'I\'m going to the cottage with my family. And you?'],
+    ['@', 'Mikko kutsui minut heidän mökilleen Saimaalle.', 'Mikko invited me to their cottage on Lake Saimaa.'],
+    ['Anna', 'Ihanaa! Saimaa on kaunis. Muista ottaa hyttysmyrkkyä mukaan!', 'Lovely! Saimaa is beautiful. Remember to take mosquito repellent!'],
+    ['@', 'Hyvä neuvo! Mitä vielä ostetaan?', 'Good advice! What else shall we buy?'],
+    ['Anna', 'Kalaa. Tuolla myydään tuoretta lohta.', 'Fish. They sell fresh salmon over there.'],
+    ['Kalakauppias', 'Lohi tuli tänä aamuna. Kilo maksaa kaksikymmentäneljä euroa.', 'The salmon came in this morning. A kilo costs twenty-four euros.'],
+    ['@', 'Saisinko puoli kiloa?', 'Could I have half a kilo?'],
+    ['Kalakauppias', 'Totta kai. Siitä tulee kaksitoista euroa.', 'Of course. That comes to twelve euros.'],
+    ['Anna', 'Nyt meillä on kaikki. Mennään kahville tuohon telttaan.', 'Now we have everything. Let\'s go for coffee in that tent.'],
+    ['@', 'Taas kahvia? No, miksi ei!', 'Coffee again? Well, why not!']
+  ],
+  vocab: [
+    ['tori', 'market square'],
+    ['myydä', 'to sell'],
+    ['ostaa', 'to buy'],
+    ['kala', 'fish'],
+    ['marja', 'berry'],
+    ['vihannes', 'vegetable'],
+    ['mansikka', 'strawberry'],
+    ['värikäs', 'colorful'],
+    ['kesäkuu', 'June'],
+    ['maistaa', 'to taste'],
+    ['makea', 'sweet'],
+    ['litra', 'liter'],
+    ['Otan kaksi.', 'I\'ll take two.'],
+    ['pussi', 'bag (plastic or paper)'],
+    ['kassi', 'shopping bag, tote'],
+    ['peruna', 'potato'],
+    ['voi', 'butter (also: can, as in "hän voi")'],
+    ['tilli', 'dill'],
+    ['silli', 'herring'],
+    ['juhannus', 'Midsummer'],
+    ['perhe', 'family'],
+    ['mökki', 'summer cottage'],
+    ['kutsua', 'to invite; to call'],
+    ['hyttynen', 'mosquito'],
+    ['tuore', 'fresh'],
+    ['lohi', 'salmon'],
+    ['puoli kiloa', 'half a kilo']
+  ],
+  posters: [
+    { title: 'After a number: partitive', rows: [['yksi litra', 'one liter'], ['kaksi litraa', 'two liters'], ['kolme euroa', 'three euros'], ['viisi kiloa', 'five kilos'], ['puoli kiloa', 'half a kilo']] },
+    { title: 'Colors', rows: [['punainen', 'red'], ['keltainen', 'yellow'], ['vihreä', 'green'], ['sininen', 'blue'], ['valkoinen', 'white'], ['musta', 'black']] },
+    { title: 'Bigger numbers', rows: [['kaksikymmentä', '20'], ['kaksikymmentäneljä', '24'], ['sata', '100'], ['yhdeksänsataa', '900'], ['tuhat', '1,000']] }
+  ],
+  role: {
+    task: 'Buy food at the market and ask the price.',
+    fi: 'Päivää! Saisinko litran mansikoita ja kilon uusia perunoita? Paljonko se tekee? Ei pussia, kiitos, minulla on kassi.',
+    en: 'Hello! Could I have a liter of strawberries and a kilo of new potatoes? How much does that come to? No bag, thanks, I have a shopping bag.'
+  }
+});

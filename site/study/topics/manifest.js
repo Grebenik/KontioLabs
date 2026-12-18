@@ -1,6 +1,8 @@
 /* Topic manifest — list every topic file the study system should load.
    Paths are relative to the study/ pages. Adding a new topic = create the
-   topic file in study/topics/ and add one line here. */
+   topic file in study/topics/ and add one line here.
+   The Finnish course lessons (../finnish/lessons/) register a deck each too;
+   pages that load this manifest must load ../finnish/register.js first. */
 SRS.manifest = [
   "topics/web-fundamentals.js",
   "topics/anthropic-architecture.js",
@@ -12,6 +14,12 @@ SRS.manifest = [
   "topics/finnish-numbers.js",
   "topics/finnish-500-words.js",
   "topics/finnish-500-nouns.js",
+  "../finnish/lessons/lesson-01.js",
+  "../finnish/lessons/lesson-02.js",
+  "../finnish/lessons/lesson-03.js",
+  "../finnish/lessons/lesson-04.js",
+  "../finnish/lessons/lesson-05.js",
+  "../finnish/lessons/lesson-06.js",
   "topics/english-numbers.js",
   "topics/english-500-words.js",
   "topics/english-500-nouns.js",

@@ -1,0 +1,76 @@
+/* Finnish course, lesson 2. See lesson-01.js for the format. */
+FiCourse.addLesson({
+  n: 2,
+  title: 'Kahvilassa',
+  titleEn: 'At the café',
+  summary: 'ordering in a café, prices and paying, small talk about coffee.',
+  scene: 'Saturday morning. Mikko takes you to his favorite café. Emma is behind the counter, and the cinnamon buns have just come out of the oven.',
+  cast: [
+    ['Emma', 'works at the café'],
+    ['Mikko', 'your friend, who drinks a lot of coffee']
+  ],
+  dialogue: [
+    ['Emma', 'Hyvää huomenta! Mitä saisi olla?', 'Good morning! What can I get you?'],
+    ['@', 'Huomenta! Saisinko kahvin, kiitos?', 'Morning! Could I have a coffee, please?'],
+    ['Emma', 'Tietysti. Laitetaanko maitoa?', 'Of course. Would you like milk in it?'],
+    ['@', 'Vähän maitoa, kiitos. Ei sokeria.', 'A little milk, please. No sugar.'],
+    ['Mikko', 'Minulle teetä. Ja kaksi korvapuustia.', 'Tea for me. And two cinnamon buns.'],
+    ['Emma', 'Korvapuustit ovat vielä lämpimiä. Ne tulivat juuri uunista.', 'The cinnamon buns are still warm. They just came out of the oven.'],
+    ['@', 'Mahtavaa! Paljonko se tekee?', 'Wonderful! How much does that come to?'],
+    ['Emma', 'Yhteensä kolmetoista euroa viisikymmentä.', 'Thirteen euros fifty altogether.'],
+    ['@', 'Voinko maksaa kortilla?', 'Can I pay by card?'],
+    ['Emma', 'Totta kai. Olkaa hyvä, tässä on kuitti.', 'Of course. Here you are, here\'s the receipt.'],
+    ['Mikko', 'Kiitos. Istutaanko ikkunan viereen?', 'Thanks. Shall we sit by the window?'],
+    ['@', 'Istutaan. Täällä on tosi kodikasta.', 'Let\'s. It\'s really cozy here.'],
+    ['Mikko', 'Tämä on lempikahvilani. Tulen tänne joka lauantai.', 'This is my favorite café. I come here every Saturday.'],
+    ['@', 'Ymmärrän miksi. Tämä korvapuusti on herkullinen!', 'I can see why. This cinnamon bun is delicious!'],
+    ['Mikko', 'Suomalaiset juovat paljon kahvia. Ehkä eniten maailmassa.', 'Finns drink a lot of coffee. Maybe the most in the world.'],
+    ['@', 'Minä juon kolme kuppia päivässä.', 'I drink three cups a day.'],
+    ['Mikko', 'Vain kolme? Minä juon viisi!', 'Only three? I drink five!'],
+    ['@', 'No sitten sinä olet oikea suomalainen.', 'Well then, you\'re a real Finn.'],
+    ['Mikko', 'Iltapäivällä mennään katsomaan asuntoa.', 'This afternoon we\'re going to look at an apartment.'],
+    ['@', 'Missä se on?', 'Where is it?'],
+    ['Mikko', 'Kalliossa. Se on vanha ja kaunis kaupunginosa.', 'In Kallio. It\'s an old and beautiful part of town.'],
+    ['@', 'Mihin aikaan?', 'At what time?'],
+    ['Mikko', 'Kello kolme. Vuokranantaja on rouva Virtanen. Hän on kuulemma hyvin ystävällinen.', 'At three o\'clock. The landlady is Mrs. Virtanen. People say she\'s very friendly.'],
+    ['@', 'Hyvä. Otetaanko vielä kahvia?', 'Good. Shall we have some more coffee?'],
+    ['Mikko', 'Ehdottomasti!', 'Absolutely!']
+  ],
+  vocab: [
+    ['kahvila', 'café'],
+    ['Mitä saisi olla?', 'What can I get you? (in a shop or café)'],
+    ['Saisinko...?', 'Could I have...?'],
+    ['kahvi', 'coffee'],
+    ['tee', 'tea'],
+    ['maito', 'milk'],
+    ['sokeri', 'sugar'],
+    ['korvapuusti', 'cinnamon bun'],
+    ['lämmin', 'warm'],
+    ['uuni', 'oven'],
+    ['Paljonko se tekee?', 'How much does that come to?'],
+    ['yhteensä', 'altogether, in total'],
+    ['maksaa kortilla', 'to pay by card'],
+    ['kuitti', 'receipt'],
+    ['ikkuna', 'window'],
+    ['kodikas', 'cozy'],
+    ['lempikahvila', 'favorite café'],
+    ['herkullinen', 'delicious'],
+    ['kuppi', 'cup'],
+    ['päivässä', 'per day, a day'],
+    ['iltapäivällä', 'in the afternoon'],
+    ['kaupunginosa', 'district, part of town'],
+    ['vuokranantaja', 'landlord, landlady'],
+    ['ystävällinen', 'friendly, kind'],
+    ['ehdottomasti', 'absolutely']
+  ],
+  posters: [
+    { title: 'Some: the partitive', rows: [['kahvi → kahvia', 'coffee → some coffee'], ['tee → teetä', 'tea → some tea'], ['maito → maitoa', 'milk → some milk'], ['vesi → vettä', 'water → some water'], ['leipä → leipää', 'bread → some bread']] },
+    { title: 'juoda = to drink', rows: [['minä juon', 'I drink'], ['sinä juot', 'you drink'], ['hän juo', 'he / she drinks'], ['me juomme', 'we drink'], ['te juotte', 'you (all) drink'], ['he juovat', 'they drink']] },
+    { title: 'Numbers 1 to 20', rows: [['yksi, kaksi, kolme', '1, 2, 3'], ['neljä, viisi, kuusi', '4, 5, 6'], ['seitsemän, kahdeksan', '7, 8'], ['yhdeksän, kymmenen', '9, 10'], ['yksitoista, kaksitoista', '11, 12'], ['kaksikymmentä', '20']] }
+  ],
+  role: {
+    task: 'Order something for yourself in a café and pay.',
+    fi: 'Huomenta! Saisinko kahvin ja korvapuustin, kiitos? Vähän maitoa, ei sokeria. Voinko maksaa kortilla?',
+    en: 'Morning! Could I have a coffee and a cinnamon bun, please? A little milk, no sugar. Can I pay by card?'
+  }
+});

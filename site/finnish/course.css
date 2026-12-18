@@ -1,0 +1,158 @@
+/* =============================================================================
+   KONTIO LABS: Finnish course (Lozanov method). Extends css/style.css and
+   reuses its :root tokens. Load after css/style.css.
+   ============================================================================= */
+.fi-lead { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 62ch; margin-bottom: 18px; }
+.fi-kicker { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); margin: 0 0 4px; }
+.fi-h1 { font-size: 1.9rem; font-weight: 900; color: var(--navy); line-height: 1.2; margin: 6px 0 10px; }
+.fi-h1 small { display: block; font-size: 1rem; font-weight: 600; color: var(--muted); margin-top: 4px; }
+.fi-section { margin: 34px 0 0; }
+.fi-section > h2 { font-size: 1.25rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+.fi-section p, .fi-section li { font-size: 0.95rem; line-height: 1.75; color: var(--text); max-width: 68ch; }
+.fi-section ul, .fi-section ol { padding-left: 1.2em; margin-bottom: 12px; }
+.fi-muted { color: var(--muted) !important; font-size: 0.86rem !important; }
+
+.fi-btn {
+  display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.9rem; font-weight: 700;
+  padding: 9px 16px; border-radius: 8px; border: 1px solid var(--blue); background: var(--blue); color: #fff;
+  cursor: pointer; text-decoration: none !important; transition: background 0.15s;
+}
+.fi-btn:hover { background: var(--blue-dark); color: #fff; }
+.fi-btn.ghost { background: #fff; color: var(--blue-dark); }
+.fi-btn.ghost:hover { background: var(--blue-pale); }
+.fi-btn:disabled { opacity: 0.5; cursor: default; }
+.fi-btn:focus-visible, .fi-icon-btn:focus-visible, .fi-opt:focus-visible, .fi-step:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.fi-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+
+.fi-note { border-left: 4px solid var(--amber); background: var(--amber-light); color: #78350f; border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 0.88rem; line-height: 1.6; margin: 14px 0; }
+.fi-note.calm { border-color: var(--green); background: var(--green-light); color: #064e3b; }
+
+/* --- Course home: method steps and lessons --- */
+.fi-cycle { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.fi-cycle li { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-size: 0.88rem !important; line-height: 1.6 !important; color: var(--muted) !important; }
+.fi-cycle strong { display: block; color: var(--navy); font-size: 0.95rem; margin-bottom: 4px; }
+.fi-cycle .num { display: inline-block; font-size: 0.75rem; font-weight: 800; color: var(--blue); margin-bottom: 2px; }
+
+.fi-lessons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.fi-lesson-card { display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; text-decoration: none !important; color: inherit; transition: border-color 0.15s, box-shadow 0.2s; }
+.fi-lesson-card:hover { border-color: var(--blue); box-shadow: 0 4px 20px rgba(37,99,235,0.1); color: inherit; }
+.fi-lesson-card .n { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.fi-lesson-card .t { font-size: 1.15rem; font-weight: 800; color: var(--navy); }
+.fi-lesson-card .t .en { font-weight: 600; color: var(--muted); font-size: 0.92rem; }
+.fi-lesson-card .d { font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+.fi-dots { display: flex; gap: 5px; align-items: center; font-size: 0.75rem; color: var(--muted); }
+.fi-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); display: inline-block; }
+.fi-dots i.on { background: var(--green); }
+
+/* --- Identity form --- */
+.fi-identity { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+.fi-identity .now { font-size: 1rem; color: var(--navy); margin-bottom: 12px; line-height: 1.6; }
+.fi-identity .now strong { font-size: 1.1rem; }
+.fi-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fi-fields label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 700; color: var(--navy); }
+.fi-fields select { font: inherit; font-size: 0.92rem; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 7px; background: #fff; color: var(--text); }
+
+/* --- Lesson page: phase stepper --- */
+.fi-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 16px 0 22px; }
+.fi-step { font: inherit; font-size: 0.82rem; font-weight: 700; padding: 7px 12px; border-radius: 20px; border: 1px solid var(--border-strong); background: #fff; color: var(--slate); cursor: pointer; }
+.fi-step[aria-current="step"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.fi-step.done::after { content: " \2713"; color: var(--green); }
+.fi-step[aria-current="step"].done::after { color: #6ee7b7; }
+
+.fi-phase h2 { font-size: 1.3rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+.fi-phase .why { font-size: 0.88rem; color: var(--muted); line-height: 1.65; max-width: 66ch; margin-bottom: 14px; }
+.fi-scene { font-size: 1rem; line-height: 1.7; color: var(--text); background: var(--blue-pale); border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+.fi-cast { list-style: none; padding: 0; margin: 8px 0 0; font-size: 0.9rem; color: var(--muted); }
+.fi-cast li { margin-bottom: 4px; }
+.fi-cast strong { color: var(--navy); }
+
+/* --- Dialogue --- */
+.fi-dialogue { width: 100%; border-collapse: collapse; margin: 10px 0; }
+.fi-dialogue td { vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--border); font-size: 0.98rem; line-height: 1.55; transition: background 0.3s; }
+.fi-dialogue td.who { width: 1%; white-space: nowrap; font-size: 0.78rem; font-weight: 800; color: var(--muted); padding-top: 12px; }
+.fi-dialogue tr.you td.who { color: var(--blue-dark); }
+.fi-dialogue td.fi { color: var(--navy); font-weight: 600; width: 50%; }
+.fi-dialogue td.en { color: var(--muted); font-size: 0.9rem; }
+.fi-dialogue td.play { width: 1%; padding: 6px 4px; }
+.fi-dialogue tr.is-current td { background: #fff7e0; }
+.fi-dialogue.hide-en td.en { visibility: hidden; }
+.fi-dialogue.dim td.fi, .fi-dialogue.dim td.en, .fi-dialogue.dim td.who { opacity: 0.18; }
+.fi-dialogue.dim tr.is-current td { opacity: 1; background: transparent; }
+.fi-dialogue.dim tr.is-current td.fi { opacity: 0.55; }
+.fi-icon-btn { font: inherit; font-size: 0.8rem; border: 1px solid var(--border-strong); background: #fff; color: var(--blue-dark); border-radius: 6px; padding: 4px 8px; cursor: pointer; }
+.fi-icon-btn:hover { background: var(--blue-pale); }
+
+/* --- Concert controls --- */
+.fi-concert { position: sticky; top: 72px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; background: var(--navy); color: #fff; border-radius: 10px; padding: 10px 14px; margin: 12px 0; }
+.fi-concert .fi-btn { background: #fff; color: var(--navy); border-color: #fff; }
+.fi-concert .fi-btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.5); }
+.fi-concert label { font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px; }
+.fi-concert .status { font-size: 0.82rem; color: rgba(255,255,255,0.8); margin-left: auto; }
+.fi-concert input[type="range"] { width: 90px; }
+
+/* --- Vocabulary --- */
+.fi-vocab { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; list-style: none; padding: 0; margin: 10px 0; }
+.fi-vocab li { display: flex; gap: 8px; align-items: baseline; font-size: 0.92rem; border-bottom: 1px dashed var(--border); padding: 5px 0; }
+.fi-vocab .w { font-weight: 700; color: var(--navy); }
+.fi-vocab .m { color: var(--muted); }
+.fi-vocab button { margin-left: auto; }
+
+/* --- Elaboration games --- */
+.fi-games-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
+.fi-game { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+.fi-game h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 4px; }
+.fi-game .how { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+.fi-prompt { font-size: 1.1rem; font-weight: 600; color: var(--navy); line-height: 1.6; margin: 8px 0; }
+.fi-prompt .gap { display: inline-block; min-width: 4.5em; border-bottom: 2px solid var(--blue); text-align: center; color: var(--blue-dark); }
+.fi-hint { font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; }
+.fi-opts { display: grid; gap: 8px; margin: 10px 0; }
+.fi-opts.two { grid-template-columns: 1fr 1fr; }
+.fi-opt { font: inherit; text-align: left; font-size: 0.95rem; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-strong); background: #fff; color: var(--text); cursor: pointer; }
+.fi-opt:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-pale); }
+.fi-opt.picked { border-color: var(--blue); background: var(--blue-pale); }
+.fi-opt.ok { border-color: var(--green); background: var(--green-light); color: #064e3b; }
+.fi-opt.bad { border-color: var(--amber); background: var(--amber-light); color: #78350f; }
+.fi-opt:disabled { cursor: default; }
+.fi-feedback { min-height: 1.5em; font-size: 0.92rem; font-weight: 600; color: var(--green-dark); margin: 6px 0; }
+.fi-feedback.soft { color: #92400e; }
+.fi-match { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.fi-match .col { display: grid; gap: 8px; align-content: start; }
+.fi-play-line { padding: 12px 14px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); margin-bottom: 8px; }
+.fi-play-line .who { font-size: 0.75rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.fi-play-line.you { background: var(--blue-pale); border-color: #bfdbfe; }
+.fi-play-line .fi { font-weight: 600; color: var(--navy); }
+.fi-play-line .en { font-size: 0.88rem; color: var(--muted); }
+
+/* --- Peripheral posters (the "wall") --- */
+.fi-wall h2 { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.fi-wall .sub { font-size: 0.78rem; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+.fi-poster { border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; background: #fdf8ec; border: 1px solid #efe3c4; }
+.fi-poster:nth-child(3n+1) { background: #eef6f1; border-color: #cfe5d8; }
+.fi-poster:nth-child(3n+2) { background: #eef3fb; border-color: #d2def2; }
+.fi-poster h3 { font-size: 0.88rem; color: var(--slate); margin-bottom: 6px; }
+.fi-poster table { width: 100%; border-collapse: collapse; }
+.fi-poster td { font-size: 0.8rem; padding: 2px 0; vertical-align: top; color: #475569; }
+.fi-poster td:first-child { font-weight: 700; color: var(--slate); padding-right: 8px; }
+.fi-poster.next { opacity: 0.75; }
+.fi-poster.next h3::before { content: "Coming up: "; font-weight: 600; color: var(--muted); }
+.fi-wall-wrap { position: sticky; top: 84px; }
+
+@media (max-width: 900px) {
+  .fi-cycle { grid-template-columns: 1fr 1fr; }
+  .fi-wall-wrap { position: static; }
+}
+@media (max-width: 640px) {
+  .fi-cycle, .fi-lessons, .fi-fields, .fi-vocab, .fi-opts.two { grid-template-columns: 1fr; }
+  .fi-dialogue, .fi-dialogue tbody, .fi-dialogue tr { display: block; width: 100%; }
+  .fi-dialogue td.en { display: block; padding-top: 0; }
+  .fi-dialogue td.fi { display: block; width: auto; border-bottom: none; }
+  .fi-dialogue td.who { display: block; padding-bottom: 0; }
+  .fi-dialogue td.play { display: block; width: auto; padding: 0 10px 8px; border-bottom: 1px solid var(--border); }
+  .fi-concert { top: 64px; }
+  .fi-h1 { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fi-dialogue td, .fi-lesson-card { transition: none; }
+}
+.fi-section h3 { font-size: 1.02rem; font-weight: 800; color: var(--navy); margin: 18px 0 6px; }
+.fi-phase h3 { font-size: 1rem; font-weight: 800; color: var(--navy); margin: 18px 0 6px; }

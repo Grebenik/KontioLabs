@@ -1,0 +1,75 @@
+/* Finnish course, lesson 4. See lesson-01.js for the format. */
+FiCourse.addLesson({
+  n: 4,
+  title: 'Ensimmäinen työpäivä',
+  titleEn: 'The first day at work',
+  summary: 'meeting colleagues, times of day, days of the week, the office.',
+  scene: 'Monday morning at the media company. Your manager, Jussi Laine, meets you at the door and introduces Anna, who has worked there for five years.',
+  cast: [
+    ['Jussi', 'Jussi Laine, your manager'],
+    ['Anna', 'your new colleague']
+  ],
+  dialogue: [
+    ['Jussi', 'Huomenta, {name}! Tervetuloa töihin. Minä olen Jussi Laine.', 'Morning, {name}! Welcome to work. I\'m Jussi Laine.'],
+    ['@', 'Huomenta! Kiitos. Olen iloinen, että olen täällä.', 'Morning! Thanks. I\'m glad to be here.'],
+    ['Jussi', 'Meillä sinutellaan kaikkia. Sano minua vain Jussiksi.', 'We\'re all on first-name terms here. Just call me Jussi.'],
+    ['@', 'Selvä, Jussi.', 'All right, Jussi.'],
+    ['Jussi', 'Tässä on Anna. Hän on ollut talossa viisi vuotta.', 'This is Anna. She\'s been with the company for five years.'],
+    ['Anna', 'Hei! Kiva, että tulit. Meillä on paljon töitä.', 'Hi! Great that you\'re here. We have a lot of work.'],
+    ['@', 'Hei, Anna! Hyvä niin. Pidän kiireestä.', 'Hi, Anna! Good. I like being busy.'],
+    ['Jussi', 'Työpäivä alkaa kahdeksalta ja loppuu neljältä.', 'The working day starts at eight and ends at four.'],
+    ['@', 'Entä lounas? Milloin syödään?', 'And lunch? When do we eat?'],
+    ['Anna', 'Yleensä yhdeltätoista tai puoli kaksitoista. Täällä syödään aikaisin.', 'Usually at eleven or half past eleven. People eat early here.'],
+    ['@', 'Niin aikaisin!', 'That early!'],
+    ['Anna', 'Kyllä, mutta iltapäivällä on kahvitauko. Se on pyhä asia.', 'Yes, but in the afternoon there\'s a coffee break. That\'s sacred.'],
+    ['Jussi', 'Maanantaisin meillä on palaveri yhdeksältä.', 'On Mondays we have a meeting at nine.'],
+    ['@', 'Joka maanantai?', 'Every Monday?'],
+    ['Jussi', 'Joka maanantai. Mutta perjantaisin lähdetään kotiin vähän aikaisemmin.', 'Every Monday. But on Fridays we go home a little earlier.'],
+    ['@', 'Se kuulostaa hyvältä.', 'That sounds good.'],
+    ['Anna', 'Tässä on sinun työpöytäsi. Tietokone on ihan uusi.', 'Here\'s your desk. The computer is brand new.'],
+    ['@', 'Kiitos. Missä kahvinkeitin on?', 'Thanks. Where\'s the coffee maker?'],
+    ['Anna', 'Keittiössä, käytävän päässä. Se on koko toimiston tärkein paikka!', 'In the kitchen, at the end of the corridor. It\'s the most important place in the whole office!'],
+    ['@', 'Sen arvasin!', 'I guessed as much!'],
+    ['Jussi', 'Jos sinulla on kysyttävää, kysy rohkeasti.', 'If you have any questions, don\'t hesitate to ask.'],
+    ['@', 'Kiitos. Tämä on hyvä alku.', 'Thank you. This is a good start.'],
+    ['Anna', 'Tule, esittelen sinut muille.', 'Come on, I\'ll introduce you to the others.']
+  ],
+  vocab: [
+    ['Tervetuloa töihin!', 'Welcome to work!'],
+    ['iloinen', 'glad, happy'],
+    ['sinutella', 'to address someone with the informal "sinä"'],
+    ['Selvä.', 'All right. / Got it.'],
+    ['alkaa', 'to begin, to start'],
+    ['loppua', 'to end'],
+    ['kahdeksalta', 'at eight (o\'clock)'],
+    ['lounas', 'lunch'],
+    ['aikaisin', 'early'],
+    ['puoli kaksitoista', 'half past eleven (11:30)'],
+    ['kahvitauko', 'coffee break'],
+    ['maanantaisin', 'on Mondays'],
+    ['palaveri', 'meeting (at work)'],
+    ['joka maanantai', 'every Monday'],
+    ['perjantai', 'Friday'],
+    ['Se kuulostaa hyvältä.', 'That sounds good.'],
+    ['työpöytä', 'desk'],
+    ['tietokone', 'computer'],
+    ['kahvinkeitin', 'coffee maker'],
+    ['käytävä', 'corridor, hallway'],
+    ['toimisto', 'office'],
+    ['tärkein', 'the most important'],
+    ['kysyä', 'to ask'],
+    ['rohkeasti', 'boldly, without hesitating'],
+    ['alku', 'beginning, start'],
+    ['esitellä', 'to introduce']
+  ],
+  posters: [
+    { title: 'Days of the week', rows: [['maanantai', 'Monday'], ['tiistai', 'Tuesday'], ['keskiviikko', 'Wednesday'], ['torstai', 'Thursday'], ['perjantai', 'Friday'], ['lauantai, sunnuntai', 'Saturday, Sunday']] },
+    { title: 'What time?', rows: [['Kello on kahdeksan.', 'It is eight o\'clock.'], ['kahdeksalta', 'at eight'], ['yhdeltätoista', 'at eleven'], ['puoli yhdeksän', 'half past eight (8:30)'], ['varttia yli kaksi', 'a quarter past two']] },
+    { title: 'syödään = we eat / let\'s eat', rows: [['Syödään!', 'Let\'s eat!'], ['Mennään!', 'Let\'s go!'], ['Täällä syödään aikaisin.', 'People eat early here.'], ['Milloin lähdetään?', 'When do we leave?']] }
+  ],
+  role: {
+    task: 'Tell a new friend about your working day.',
+    fi: 'Olen {job}. Työpäiväni alkaa kahdeksalta ja loppuu neljältä. Syön lounasta yhdeltätoista, ja iltapäivällä juon kahvia.',
+    en: 'I\'m {jobEn}. My working day starts at eight and ends at four. I have lunch at eleven, and in the afternoon I drink coffee.'
+  }
+});

@@ -1,0 +1,78 @@
+/* Finnish course, lesson 3. See lesson-01.js for the format. */
+FiCourse.addLesson({
+  n: 3,
+  title: 'Uusi koti',
+  titleEn: 'A new home',
+  summary: 'viewing an apartment, rooms and furniture, rent, polite "te".',
+  scene: 'Three o\'clock in Kallio. Mrs. Rauha Virtanen, the landlady, shows you and Mikko a small apartment. She is older and polite, so she addresses you with the formal "te".',
+  cast: [
+    ['Rouva Virtanen', 'Rauha Virtanen, the landlady'],
+    ['Mikko', 'your friend, who came along to help']
+  ],
+  dialogue: [
+    ['Rouva Virtanen', 'Päivää! Te olette varmaan {name}.', 'Hello! You must be {name}.'],
+    ['@', 'Päivää! Kyllä olen. Ja tämä on ystäväni Mikko.', 'Hello! Yes, I am. And this is my friend Mikko.'],
+    ['Mikko', 'Päivää, hauska tavata.', 'Hello, nice to meet you.'],
+    ['Rouva Virtanen', 'Tervetuloa. Asunto on kolmannessa kerroksessa. Hissi on tuolla.', 'Welcome. The apartment is on the third floor. The elevator is over there.'],
+    ['@', 'Kuinka iso asunto on?', 'How big is the apartment?'],
+    ['Rouva Virtanen', 'Neljäkymmentäkaksi neliötä. Siinä on makuuhuone, olohuone ja keittiö.', 'Forty-two square meters. It has a bedroom, a living room and a kitchen.'],
+    ['@', 'Entä kylpyhuone?', 'And the bathroom?'],
+    ['Rouva Virtanen', 'Kylpyhuoneessa on suihku ja pesukone. Ja talossa on yhteinen sauna.', 'The bathroom has a shower and a washing machine. And the building has a shared sauna.'],
+    ['Mikko', 'Hienoa! Saat oman saunavuoron.', 'Great! You\'ll get your own sauna time.'],
+    ['Rouva Virtanen', 'Olkaa hyvä, tulkaa sisään.', 'Please, come in.'],
+    ['@', 'Voi, miten valoisa! Ikkunat ovat isot.', 'Oh, how bright! The windows are big.'],
+    ['Rouva Virtanen', 'Olohuoneen ikkuna on etelään. Kesällä aurinko paistaa sisään koko päivän.', 'The living room window faces south. In summer the sun shines in all day.'],
+    ['@', 'Keittiö on pieni mutta käytännöllinen. Onko täällä astianpesukone?', 'The kitchen is small but practical. Is there a dishwasher?'],
+    ['Rouva Virtanen', 'On. Ja jääkaappi ja liesi ovat uusia.', 'Yes. And the fridge and the stove are new.'],
+    ['@', 'Paljonko vuokra on kuukaudessa?', 'How much is the rent per month?'],
+    ['Rouva Virtanen', 'Yhdeksänsataa euroa. Vesi sisältyy vuokraan, mutta sähkö ei.', 'Nine hundred euros. Water is included in the rent, but electricity isn\'t.'],
+    ['Mikko', 'Se on hyvä hinta Kalliossa.', 'That\'s a good price in Kallio.'],
+    ['@', 'Millaisia naapurit ovat?', 'What are the neighbors like?'],
+    ['Rouva Virtanen', 'Oikein mukavia. Alakerrassa asuu vanha herra, joka soittaa viulua. Hän soittaa kauniisti.', 'Very nice. An old gentleman who plays the violin lives downstairs. He plays beautifully.'],
+    ['@', 'Ihanaa! Pidän musiikista.', 'Lovely! I like music.'],
+    ['Rouva Virtanen', 'Milloin haluaisitte muuttaa?', 'When would you like to move in?'],
+    ['@', 'Mahdollisimman pian. Ensi viikolla, jos se sopii.', 'As soon as possible. Next week, if that suits you.'],
+    ['Rouva Virtanen', 'Se sopii hyvin. Allekirjoitetaan sopimus maanantaina, ja sitten saatte avaimet.', 'That suits me fine. We\'ll sign the contract on Monday, and then you\'ll get the keys.'],
+    ['@', 'Kiitos paljon, rouva Virtanen!', 'Thank you very much, Mrs. Virtanen!'],
+    ['Rouva Virtanen', 'Voitte sanoa minua Rauhaksi. Tervetuloa uuteen kotiin!', 'You can call me Rauha. Welcome to your new home!'],
+    ['@', 'Kiitos, Rauha! Nähdään maanantaina.', 'Thank you, Rauha! See you on Monday.']
+  ],
+  vocab: [
+    ['koti', 'home'],
+    ['kerros', 'floor, story (of a building)'],
+    ['hissi', 'elevator'],
+    ['iso', 'big'],
+    ['neliö', 'square meter'],
+    ['makuuhuone', 'bedroom'],
+    ['olohuone', 'living room'],
+    ['keittiö', 'kitchen'],
+    ['kylpyhuone', 'bathroom'],
+    ['suihku', 'shower'],
+    ['pesukone', 'washing machine'],
+    ['saunavuoro', 'your booked time in a shared sauna'],
+    ['Tulkaa sisään.', 'Come in. (polite or plural)'],
+    ['valoisa', 'bright, full of light'],
+    ['etelä', 'south'],
+    ['paistaa', 'to shine (sun); to fry'],
+    ['pieni', 'small'],
+    ['astianpesukone', 'dishwasher'],
+    ['jääkaappi', 'fridge'],
+    ['vuokra', 'rent'],
+    ['sähkö', 'electricity'],
+    ['naapuri', 'neighbor'],
+    ['soittaa viulua', 'to play the violin'],
+    ['ensi viikolla', 'next week'],
+    ['sopimus', 'contract, agreement'],
+    ['avain', 'key']
+  ],
+  posters: [
+    { title: 'Minulla on = I have', rows: [['minulla on', 'I have'], ['sinulla on', 'you have'], ['hänellä on', 'he / she has'], ['meillä on', 'we have'], ['teillä on', 'you (all) have'], ['heillä on', 'they have']] },
+    { title: 'Polite "te"', rows: [['Te olette...', 'You are... (polite)'], ['Olkaa hyvä.', 'Here you are. / Please.'], ['Tulkaa sisään.', 'Come in.'], ['Haluaisitteko...?', 'Would you like...?']] },
+    { title: 'There is: talossa on', rows: [['Talossa on sauna.', 'There is a sauna in the building.'], ['Keittiössä on liesi.', 'There is a stove in the kitchen.'], ['Asunnossa on parveke.', 'The apartment has a balcony.']] }
+  ],
+  role: {
+    task: 'Describe your new apartment to a friend.',
+    fi: 'Asun nyt Kalliossa, kolmannessa kerroksessa. Asunnossani on makuuhuone, olohuone ja pieni keittiö. Talossa on sauna.',
+    en: 'I now live in Kallio, on the third floor. My apartment has a bedroom, a living room and a small kitchen. The building has a sauna.'
+  }
+});

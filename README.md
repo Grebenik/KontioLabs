@@ -28,6 +28,21 @@ site/
 └── images/og-default.svg
 ```
 
+## Learn Finnish (Lozanov method)
+
+`site/finnish/` is a six-lesson Finnish story course that follows Georgi Lozanov's
+Suggestopedia cycle: role, dialogue, active concert, passive concert, practice, review.
+Browser only: speech is the Web Speech API (`fi-FI` voice), music is generated with
+Web Audio (`music.js`), progress is in localStorage key `fi_course`.
+
+- Lesson text: `site/finnish/lessons/lesson-NN.js`, one `FiCourse.addLesson({...})` each.
+  `@` in a dialogue is the learner; `{name}` `{job}` `{jobEn}` `{city}` `{cityIne}` `{cityEla}`
+  are filled from the chosen identity (pre-inflected forms in `course.js`).
+- A new lesson = the file + its path in `FiCourse.files` (`course.js`) + a line in
+  `site/study/topics/manifest.js`. Each lesson also registers a flashcard deck
+  (`finnish-course-NN`) through `register.js`, which every Study page loads before the manifest.
+- The Finnish was written without a native-speaker check. Have it proofread before promoting the course.
+
 ## Before / after launch — TODO
 
 - [ ] Analytics: none (placeholder GA tag removed 2026-12-16). If GA is ever added, load it
