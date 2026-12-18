@@ -35,7 +35,7 @@
      Identity. Lozanov gave every learner a new name and occupation in the
      target culture. Forms below are pre-inflected so no grammar is guessed.
      --------------------------------------------------------------------------- */
-  C.NAMES = ['Aino', 'Eero', 'Helmi', 'Ilmari', 'Kaisa', 'Lauri', 'Linnea', 'Onni', 'Sanni', 'Tuomas', 'Elina', 'Veikko'];
+  C.NAMES = ['Aino', 'Eero', 'Elina', 'Helmi', 'Ilmari', 'Kaisa', 'Lauri', 'Linnea', 'Onni', 'Sanni', 'Tuomas', 'Veikko', 'Viltsu'];
   C.JOBS = [
     { fi: 'toimittaja', en: 'a journalist' },
     { fi: 'valokuvaaja', en: 'a photographer' },
