@@ -28,11 +28,25 @@
     return b;
   }
 
-  function sayButton(text, label) {
-    var b = btn('▶', 'fi-icon-btn', function () { C.stopSpeech(); C.speak(text, { rate: 0.9 }); });
+  function sayButton(text, label, who) {
+    var b = btn('▶', 'fi-icon-btn', function () { C.stopSpeech(); C.speak(text, { rate: 0.9, who: who }); });
     b.setAttribute('aria-label', label || ('Listen: ' + text));
     b.title = 'Listen';
     return b;
+  }
+
+  /* A 0-100 range input for a 0-1 level. The voice level applies from the
+     next line spoken; Web Speech cannot change a line already playing. */
+  function volumeSlider(name, value, onChange) {
+    var r = el('input'); r.type = 'range'; r.min = '0'; r.max = '100';
+    r.value = String(Math.round(value * 100));
+    r.setAttribute('aria-label', name);
+    r.addEventListener('input', function () { onChange(r.value / 100); });
+    return r;
+  }
+  function labeled(text, input) {
+    var l = el('label', 'fi-level'); l.appendChild(document.createTextNode(text)); l.appendChild(input);
+    return l;
   }
 
   function line(i) {
@@ -171,7 +185,7 @@
       tr.appendChild(el('td', 'en', d.en));
       if (withPlay) {
         var td = el('td', 'play');
-        td.appendChild(sayButton(d.fi, 'Listen to line ' + (i + 1)));
+        td.appendChild(sayButton(d.fi, 'Listen to line ' + (i + 1), d.who));
         tr.appendChild(td);
       }
       table.appendChild(tr);
@@ -212,7 +226,7 @@
       mark(i);
       onStatus('Line ' + (i + 1) + ' of ' + rows.length);
       var into = opts.intonations ? opts.intonations[i % opts.intonations.length] : {};
-      handle = C.speak(line(i).fi, { rate: into.rate || opts.rate, pitch: into.pitch, volume: into.volume }, function () {
+      handle = C.speak(line(i).fi, { who: line(i).who, rate: into.rate || opts.rate, volume: into.volume }, function () {
         if (!running) return;
         i++;
         timer = setTimeout(step, opts.pause);
@@ -261,6 +275,7 @@
       else { reader.start(); playAll.textContent = 'Pause'; }
     });
     bar.appendChild(playAll);
+    bar.appendChild(labeled('Voice volume', volumeSlider('Voice volume', C.getVoiceVolume(), C.setVoiceVolume)));
     bar.appendChild(status);
     sec.appendChild(bar);
     stopCurrent = reader.stop;
@@ -298,15 +313,16 @@
     var status = el('span', 'status');
     var musicOn = el('input'); musicOn.type = 'checkbox'; musicOn.checked = M.supported;
     if (!M.supported) musicOn.disabled = true;
-    var vol = el('input'); vol.type = 'range'; vol.min = '0'; vol.max = '100'; vol.value = '35';
-    vol.setAttribute('aria-label', 'Music volume');
-    vol.addEventListener('input', function () { M.setVolume(vol.value / 100); });
-    M.setVolume(vol.value / 100);
+    var musicVol = volumeSlider('Music volume', C.getMusicVolume(), function (v) { C.setMusicVolume(v); M.setVolume(v); });
+    M.setVolume(C.getMusicVolume());
+    var voiceVol = volumeSlider('Voice volume', C.getVoiceVolume(), C.setVoiceVolume);
 
     var reader = makeReader(t.rows, {
       rate: active ? 0.78 : 0.95,
       pause: active ? 1800 : 700,
-      intonations: active ? [{ rate: 0.8 }, { rate: 0.74, pitch: 0.85, volume: 0.6 }, { rate: 0.76, pitch: 1.15, volume: 1 }] : null,
+      /* Normal, soft, firm: varied by pace and loudness only. Shifting the
+         pitch of a synthetic voice makes it sound robotic. */
+      intonations: active ? [{ rate: 0.8, volume: 0.85 }, { rate: 0.74, volume: 0.55 }, { rate: 0.77, volume: 1 }] : null,
       music: active ? 'classical' : 'baroque',
       musicOn: function () { return musicOn.checked; }
     }, function (s) { status.textContent = s; }, function () {
@@ -327,8 +343,9 @@
 
     bar.appendChild(play);
     bar.appendChild(stop);
-    var ml = el('label'); ml.appendChild(musicOn); ml.appendChild(document.createTextNode('Music')); bar.appendChild(ml);
-    var vl = el('label'); vl.appendChild(document.createTextNode('Volume')); vl.appendChild(vol); bar.appendChild(vl);
+    bar.appendChild(labeled('Voice', voiceVol));
+    /* One control for the music: the tick turns it on or off, the slider sets its level. */
+    var ml = el('label', 'fi-level'); ml.appendChild(musicOn); ml.appendChild(document.createTextNode('Music')); ml.appendChild(musicVol); bar.appendChild(ml);
 
     var toggle = el('input'); toggle.type = 'checkbox'; toggle.checked = true;
     var tl = el('label'); tl.appendChild(toggle);
@@ -483,7 +500,7 @@
           gap.textContent = answer;
           if (w === answer) { fb.className = 'fi-feedback'; fb.textContent = 'Oikein!'; }
           else { b.classList.add('bad'); fb.className = 'fi-feedback soft'; fb.textContent = 'The word was "' + answer + '".'; }
-          C.stopSpeech(); C.speak(d.fi, { rate: 0.9 });
+          C.stopSpeech(); C.speak(d.fi, { rate: 0.9, who: d.who });
         });
         opts.appendChild(b);
       });
@@ -509,9 +526,9 @@
       var p = el('p', 'fi-prompt'); p.lang = 'fi';
       p.textContent = q.name + ': ' + q.fi;
       area.appendChild(p);
-      var hear = el('div', 'fi-row'); hear.appendChild(sayButton(q.fi)); hear.appendChild(el('span', 'fi-hint', q.en));
+      var hear = el('div', 'fi-row'); hear.appendChild(sayButton(q.fi, null, q.who)); hear.appendChild(el('span', 'fi-hint', q.en));
       area.appendChild(hear);
-      C.stopSpeech(); C.speak(q.fi, { rate: 0.9 });
+      C.stopSpeech(); C.speak(q.fi, { rate: 0.9, who: q.who });
       var wrong = C.shuffle(yours.filter(function (k) { return k !== i + 1 && line(k).fi !== a.fi; })).slice(0, 2).map(function (k) { return line(k).fi; });
       var opts = el('div', 'fi-opts');
       var fb = el('p', 'fi-feedback'); fb.setAttribute('aria-live', 'polite');
@@ -521,7 +538,7 @@
           Array.prototype.forEach.call(opts.children, function (o) { o.disabled = true; if (o.textContent === a.fi) o.classList.add('ok'); });
           if (text === a.fi) { fb.className = 'fi-feedback'; fb.textContent = 'Oikein! ' + a.en; }
           else { b.classList.add('bad'); fb.className = 'fi-feedback soft'; fb.textContent = 'In the story you said: "' + a.fi + '" (' + a.en + ')'; }
-          C.stopSpeech(); C.speak(a.fi, { rate: 0.9 });
+          C.stopSpeech(); C.speak(a.fi, { rate: 0.9, who: a.who });
         });
         opts.appendChild(b);
       });
@@ -563,12 +580,12 @@
         nextB.textContent = 'Reveal my line';
         pendingReveal = function () {
           slot.textContent = d.fi;
-          C.stopSpeech(); C.speak(d.fi, { rate: 0.9 });
+          C.stopSpeech(); C.speak(d.fi, { rate: 0.9, who: d.who });
           nextB.textContent = i >= L.dialogue.length ? 'Finish' : 'Continue';
         };
       } else {
         add(d, true);
-        C.stopSpeech(); C.speak(d.fi, { rate: 0.9 });
+        C.stopSpeech(); C.speak(d.fi, { rate: 0.9, who: d.who });
         nextB.textContent = 'Continue';
       }
     }
@@ -580,7 +597,7 @@
     g.appendChild(p);
     g.appendChild(el('p', 'fi-hint', C.fill(L.role.en)));
     var row = el('div', 'fi-row');
-    row.appendChild(btn('Listen', 'fi-btn ghost', function () { C.stopSpeech(); C.speak(C.fill(L.role.fi), { rate: 0.85 }); }));
+    row.appendChild(btn('Listen', 'fi-btn ghost', function () { C.stopSpeech(); C.speak(C.fill(L.role.fi), { rate: 0.85, who: '@' }); }));
     g.appendChild(row);
   }
 
@@ -622,6 +639,9 @@
       box.appendChild(a);
       return;
     }
+    var speakers = [];
+    L.dialogue.forEach(function (d) { if (speakers.indexOf(d[0]) < 0) speakers.push(d[0]); });
+    C.setCast(speakers);
     renderFrame();
     var start = (window.location.hash || '').slice(1);
     go(C.PHASES.indexOf(start) !== -1 ? start : 'role');

@@ -100,7 +100,11 @@
   };
 
   C.getIdentity = function () { return C.getState().identity || null; };
-  C.setIdentity = function (id) { var s = C.getState(); s.identity = id; C.saveState(s); };
+  C.setIdentity = function (id) {
+    var s = C.getState(); s.identity = id; C.saveState(s);
+    /* A new name can mean a new voice for the learner's lines. */
+    if (C.recastVoices) C.recastVoices();
+  };
   C.identityOrDefault = function () {
     return C.getIdentity() || { name: 'Aino', job: 0, city: 0 };
   };
@@ -137,6 +141,35 @@
      --------------------------------------------------------------------------- */
   var synth = window.speechSynthesis || null;
   var fiVoice = null;
+  var pools = { f: [], m: [] };
+  var castMap = {};
+  var castOrder = [];
+
+  /* Who is a man and who is a woman, so each character gets a matching voice.
+     Role nouns (doctor, waiter...) have no gender in the Finnish or English
+     text, so these choices are free. "Kaikki" (everyone) keeps the default. */
+  var GENDER = {
+    Mikko: 'm', Jussi: 'm', Ville: 'm', Eetu: 'm', Joulupukki: 'm',
+    'Lääkäri': 'm', Tarjoilija: 'm', Kalakauppias: 'm',
+    Sara: 'f', Anna: 'f', Jenni: 'f', Helena: 'f', Lotta: 'f', Rauha: 'f', Emma: 'f',
+    'Rouva Virtanen': 'f', Hoitaja: 'f', 'Myyjä': 'f', Kirjastonhoitaja: 'f',
+    /* Learner names */
+    Aino: 'f', Elina: 'f', Helmi: 'f', Kaisa: 'f', Linnea: 'f', Sanni: 'f',
+    Eero: 'm', Ilmari: 'm', Lauri: 'm', Onni: 'm', Tuomas: 'm', Veikko: 'm', Viltsu: 'm'
+  };
+  /* Known Finnish voices: Microsoft Noora, Selma, Heidi and Apple Satu are
+     female; Microsoft Harri is male. Unknown names go to neither pool. */
+  function voiceGender(v) {
+    var n = v.name.toLowerCase();
+    if (/noora|selma|heidi|satu|female|nainen/.test(n)) return 'f';
+    if (/harri|\bmale\b|mies/.test(n)) return 'm';
+    return null;
+  }
+  function genderOf(who) {
+    if (who === '@') return GENDER[C.identityOrDefault().name] || null;
+    return GENDER[who] || null;
+  }
+
   function pickVoice() {
     if (!synth) return;
     var voices = synth.getVoices() || [];
@@ -144,8 +177,56 @@
     /* Prefer the natural online voices where the browser offers them. */
     fi.sort(function (a, b) { return (/natural|online/i.test(b.name) ? 1 : 0) - (/natural|online/i.test(a.name) ? 1 : 0); });
     fiVoice = fi[0] || null;
+    pools = { f: [], m: [] };
+    /* When natural voices exist, cast only those: sharing a natural voice
+       sounds better than giving a character an older robotic one. */
+    var natural = fi.filter(function (v) { return /natural|online/i.test(v.name); });
+    (natural.length ? natural : fi).forEach(function (v) { var g = voiceGender(v); if (g) pools[g].push(v); });
+    assignCast();
     if (C.onVoices) C.onVoices();
   }
+
+  /* Give each speaker in the lesson a voice of the matching gender. The
+     learner always takes the first voice of their gender; the other
+     characters take the rest in order of appearance, wrapping round when
+     there are more characters than voices. */
+  function assignCast() {
+    castMap = {};
+    var next = { f: 0, m: 0 };
+    var learnerG = genderOf('@');
+    if (learnerG && pools[learnerG].length) {
+      castMap['@'] = pools[learnerG][0];
+      if (pools[learnerG].length > 1) next[learnerG] = 1;
+    }
+    castOrder.forEach(function (who) {
+      if (who === '@') return;
+      var g = genderOf(who);
+      if (!g || !pools[g].length) return;
+      var p = pools[g];
+      var k = next[g] % p.length;
+      if (p.length > 1 && p[k] === castMap['@']) k = (k + 1) % p.length;
+      castMap[who] = p[k];
+      next[g] = k + 1;
+    });
+  }
+  /* Called by the lesson page with the dialogue's speakers in order. */
+  C.setCast = function (speakers) { castOrder = speakers.slice(); assignCast(); };
+  C.recastVoices = assignCast;
+  C.voiceFor = function (who) { return (who && castMap[who]) || fiVoice; };
+
+  /* Voice and music levels, kept on this device. */
+  var AUDIO_KEY = 'fi_audio';
+  var audio = { voice: 1, music: 0.35 };
+  try {
+    var savedAudio = JSON.parse(localStorage.getItem(AUDIO_KEY));
+    if (savedAudio && typeof savedAudio.voice === 'number') audio.voice = savedAudio.voice;
+    if (savedAudio && typeof savedAudio.music === 'number') audio.music = savedAudio.music;
+  } catch (e) { /* defaults */ }
+  function saveAudio() { try { localStorage.setItem(AUDIO_KEY, JSON.stringify(audio)); } catch (e) { /* non-fatal */ } }
+  C.getVoiceVolume = function () { return audio.voice; };
+  C.setVoiceVolume = function (v) { audio.voice = Math.max(0, Math.min(1, v)); saveAudio(); };
+  C.getMusicVolume = function () { return audio.music; };
+  C.setMusicVolume = function (v) { audio.music = Math.max(0, Math.min(1, v)); saveAudio(); };
   if (synth) {
     pickVoice();
     if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', pickVoice);
@@ -154,7 +235,8 @@
   C.speechSupported = !!synth;
   C.hasFinnishVoice = function () { return !!fiVoice; };
 
-  /* Speak one line. opts: rate, pitch, volume. Calls done() when finished.
+  /* Speak one line. opts: who (speaker key, picks the voice), rate, volume.
+     The voice level scales every line. Calls done() when finished.
      Without a Finnish voice it waits roughly as long as reading would take,
      so concerts still move line by line. A timer backs up onend, which some
      browsers drop. */
@@ -166,9 +248,10 @@
     var guard = setTimeout(finish, fiVoice ? estimate * 2.5 + 2000 : estimate);
     if (!synth || !fiVoice) return { cancel: function () { finished = true; clearTimeout(guard); } };
     var u = new SpeechSynthesisUtterance(text);
-    u.voice = fiVoice; u.lang = fiVoice.lang;
-    u.rate = opts.rate || 1; u.pitch = opts.pitch || 1;
-    u.volume = opts.volume == null ? 1 : opts.volume;
+    var voice = C.voiceFor(opts.who);
+    u.voice = voice; u.lang = voice.lang;
+    u.rate = opts.rate || 1;
+    u.volume = (opts.volume == null ? 1 : opts.volume) * audio.voice;
     u.onend = finish; u.onerror = finish;
     synth.speak(u);
     return { cancel: function () { finished = true; clearTimeout(guard); synth.cancel(); } };

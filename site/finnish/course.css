@@ -89,6 +89,8 @@
 .fi-concert label { font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px; }
 .fi-concert .status { font-size: 0.82rem; color: rgba(255,255,255,0.8); margin-left: auto; }
 .fi-concert input[type="range"] { width: 90px; }
+.fi-level { font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px; }
+.fi-level input[type="range"] { width: 90px; }
 
 /* --- Vocabulary --- */
 .fi-vocab { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; list-style: none; padding: 0; margin: 10px 0; }
