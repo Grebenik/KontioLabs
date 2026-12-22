@@ -28,8 +28,8 @@
     return b;
   }
 
-  function sayButton(text, label, who) {
-    var b = btn('▶', 'fi-icon-btn', function () { C.stopSpeech(); C.speak(text, { rate: 0.9, who: who }); });
+  function sayButton(text, label) {
+    var b = btn('▶', 'fi-icon-btn', function () { C.stopSpeech(); C.speak(text, { rate: 0.9 }); });
     b.setAttribute('aria-label', label || ('Listen: ' + text));
     b.title = 'Listen';
     return b;
@@ -185,7 +185,7 @@
       tr.appendChild(el('td', 'en', d.en));
       if (withPlay) {
         var td = el('td', 'play');
-        td.appendChild(sayButton(d.fi, 'Listen to line ' + (i + 1), d.who));
+        td.appendChild(sayButton(d.fi, 'Listen to line ' + (i + 1)));
         tr.appendChild(td);
       }
       table.appendChild(tr);
@@ -226,7 +226,7 @@
       mark(i);
       onStatus('Line ' + (i + 1) + ' of ' + rows.length);
       var into = opts.intonations ? opts.intonations[i % opts.intonations.length] : {};
-      handle = C.speak(line(i).fi, { who: line(i).who, rate: into.rate || opts.rate, volume: into.volume }, function () {
+      handle = C.speak(line(i).fi, { rate: into.rate || opts.rate, volume: into.volume }, function () {
         if (!running) return;
         i++;
         timer = setTimeout(step, opts.pause);
@@ -500,7 +500,7 @@
           gap.textContent = answer;
           if (w === answer) { fb.className = 'fi-feedback'; fb.textContent = 'Oikein!'; }
           else { b.classList.add('bad'); fb.className = 'fi-feedback soft'; fb.textContent = 'The word was "' + answer + '".'; }
-          C.stopSpeech(); C.speak(d.fi, { rate: 0.9, who: d.who });
+          C.stopSpeech(); C.speak(d.fi, { rate: 0.9 });
         });
         opts.appendChild(b);
       });
@@ -526,9 +526,9 @@
       var p = el('p', 'fi-prompt'); p.lang = 'fi';
       p.textContent = q.name + ': ' + q.fi;
       area.appendChild(p);
-      var hear = el('div', 'fi-row'); hear.appendChild(sayButton(q.fi, null, q.who)); hear.appendChild(el('span', 'fi-hint', q.en));
+      var hear = el('div', 'fi-row'); hear.appendChild(sayButton(q.fi)); hear.appendChild(el('span', 'fi-hint', q.en));
       area.appendChild(hear);
-      C.stopSpeech(); C.speak(q.fi, { rate: 0.9, who: q.who });
+      C.stopSpeech(); C.speak(q.fi, { rate: 0.9 });
       var wrong = C.shuffle(yours.filter(function (k) { return k !== i + 1 && line(k).fi !== a.fi; })).slice(0, 2).map(function (k) { return line(k).fi; });
       var opts = el('div', 'fi-opts');
       var fb = el('p', 'fi-feedback'); fb.setAttribute('aria-live', 'polite');
@@ -538,7 +538,7 @@
           Array.prototype.forEach.call(opts.children, function (o) { o.disabled = true; if (o.textContent === a.fi) o.classList.add('ok'); });
           if (text === a.fi) { fb.className = 'fi-feedback'; fb.textContent = 'Oikein! ' + a.en; }
           else { b.classList.add('bad'); fb.className = 'fi-feedback soft'; fb.textContent = 'In the story you said: "' + a.fi + '" (' + a.en + ')'; }
-          C.stopSpeech(); C.speak(a.fi, { rate: 0.9, who: a.who });
+          C.stopSpeech(); C.speak(a.fi, { rate: 0.9 });
         });
         opts.appendChild(b);
       });
@@ -580,12 +580,12 @@
         nextB.textContent = 'Reveal my line';
         pendingReveal = function () {
           slot.textContent = d.fi;
-          C.stopSpeech(); C.speak(d.fi, { rate: 0.9, who: d.who });
+          C.stopSpeech(); C.speak(d.fi, { rate: 0.9 });
           nextB.textContent = i >= L.dialogue.length ? 'Finish' : 'Continue';
         };
       } else {
         add(d, true);
-        C.stopSpeech(); C.speak(d.fi, { rate: 0.9, who: d.who });
+        C.stopSpeech(); C.speak(d.fi, { rate: 0.9 });
         nextB.textContent = 'Continue';
       }
     }
@@ -597,7 +597,7 @@
     g.appendChild(p);
     g.appendChild(el('p', 'fi-hint', C.fill(L.role.en)));
     var row = el('div', 'fi-row');
-    row.appendChild(btn('Listen', 'fi-btn ghost', function () { C.stopSpeech(); C.speak(C.fill(L.role.fi), { rate: 0.85, who: '@' }); }));
+    row.appendChild(btn('Listen', 'fi-btn ghost', function () { C.stopSpeech(); C.speak(C.fill(L.role.fi), { rate: 0.85 }); }));
     g.appendChild(row);
   }
 
@@ -639,9 +639,6 @@
       box.appendChild(a);
       return;
     }
-    var speakers = [];
-    L.dialogue.forEach(function (d) { if (speakers.indexOf(d[0]) < 0) speakers.push(d[0]); });
-    C.setCast(speakers);
     renderFrame();
     var start = (window.location.hash || '').slice(1);
     go(C.PHASES.indexOf(start) !== -1 ? start : 'role');
