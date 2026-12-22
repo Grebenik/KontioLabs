@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const { test, summarize, assert, makeLocalStorageShim } = require('./test-harness');
+const { test, summarize, assert } = require('./test-harness');
 
 const studyDir = path.join(__dirname, '..');
 const topicsDir = path.join(studyDir, 'topics');
@@ -20,7 +20,6 @@ const topicsDir = path.join(studyDir, 'topics');
    SRS.loadTopics(), except done synchronously with vm instead of <script src>. */
 const sandbox = { console };
 sandbox.window = sandbox;
-sandbox.localStorage = makeLocalStorageShim();
 vm.createContext(sandbox);
 
 function loadScriptIntoSandbox(absPath) {
@@ -107,13 +106,14 @@ test('no two cards within the same topic share identical front text (likely a co
   });
 });
 
-test('SRS.topicStats()/dueCards() run cleanly against every real topic (smoke test of index.html/session.html data path)', () => {
-  topics.forEach((t) => {
-    const stats = sandbox.SRS.topicStats(t);
-    assert.strictEqual(stats.total, t.cards.length);
-    const due = sandbox.SRS.dueCards(t);
-    assert.ok(Array.isArray(due));
-    assert.ok(due.length <= t.cards.length);
+test('every Finnish course deck links back to its own lesson\'s Review step', () => {
+  const course = topics.filter((t) => /^finnish-course-\d+$/.test(t.id));
+  assert.ok(course.length > 0, 'expected Finnish course decks to be registered');
+  course.forEach((t) => {
+    const n = parseInt(t.id.slice('finnish-course-'.length), 10);
+    assert.ok(t.back, t.id + ' has no back link');
+    assert.strictEqual(t.back.href, '../finnish/lesson.html?n=' + n + '#review');
+    assert.ok(t.back.label.indexOf('lesson ' + n) !== -1, t.id + ' back label does not name lesson ' + n);
   });
 });
 

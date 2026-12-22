@@ -42,6 +42,7 @@
 
     <!-- Deck -->
     <section id="session-view" hidden>
+      <p class="deck-back" id="deck-back" hidden><a id="deck-back-link" href="#"></a></p>
       <div class="session-top">
         <div class="session-topic-name" id="session-topic-name"></div>
         <div class="session-count" id="session-count" aria-live="polite"></div>
@@ -173,6 +174,12 @@
     document.getElementById('crumb-topic').textContent = topic.name;
     document.getElementById('session-topic-name').textContent = topic.name;
     document.title = topic.name + ' — Flashcards | Kontio Labs';
+    if (topic.back) {
+      var backLink = document.getElementById('deck-back-link');
+      backLink.href = topic.back.href;
+      backLink.textContent = '← ' + topic.back.label;
+      document.getElementById('deck-back').hidden = false;
+    }
     sessionView.hidden = false;
     render();
     flashcard.focus();

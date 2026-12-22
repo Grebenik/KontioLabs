@@ -1,5 +1,5 @@
 /* Topic: Web Fundamentals — core HTML/CSS/JS/HTTP concepts (100 cards).
-   Cards card-001..card-015 keep their original ids so saved progress carries over. */
+   Cards card-001..card-015 keep their original ids. */
 SRS.registerTopic({
   id: "web-fundamentals",
   group: "Technology & Security",

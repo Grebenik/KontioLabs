@@ -21,6 +21,8 @@
         group: 'Finnish',
         name: 'Finnish course ' + L.n + ': ' + L.title + ' (' + L.titleEn + ')',
         description: 'Words and phrases from lesson ' + L.n + ' of the Lozanov-method Finnish course: ' + L.summary,
+        /* The deck page links back to the lesson's Review step, where its button leads here. */
+        back: { href: '../finnish/lesson.html?n=' + L.n + '#review', label: 'Back to Finnish lesson ' + L.n + ': ' + L.title },
         cards: L.vocab.map(function (v, i) {
           return { id: 'fc' + L.n + '-' + pad2(i + 1), front: v[0], back: v[1] };
         })

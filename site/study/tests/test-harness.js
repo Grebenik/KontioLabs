@@ -28,15 +28,4 @@ function summarize(suiteName) {
   return { pass, fail, failures };
 }
 
-/* A tiny in-memory localStorage-compatible object for loading srs.js under Node. */
-function makeLocalStorageShim() {
-  const store = new Map();
-  return {
-    getItem: (k) => (store.has(k) ? store.get(k) : null),
-    setItem: (k, v) => { store.set(k, String(v)); },
-    removeItem: (k) => { store.delete(k); },
-    clear: () => store.clear()
-  };
-}
-
-module.exports = { test, summarize, assert, makeLocalStorageShim };
+module.exports = { test, summarize, assert };
