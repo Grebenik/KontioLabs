@@ -2,7 +2,7 @@
    KONTIO LABS: Finnish course. Lesson player (lesson.html?n=<number>).
    Runs one lesson through Lozanov's cycle:
      role -> presentation -> active concert -> passive concert
-     -> elaboration (games, role-play) -> review (spaced-repetition deck)
+     -> elaboration (games, role-play) -> review (flashcard deck)
    Needs register.js, course.js and music.js loaded first.
    ============================================================================= */
 (function () {
@@ -605,7 +605,7 @@
      --------------------------------------------------------------------------- */
   function renderReview(box) {
     var sec = header(box, 'Review',
-      'The lesson cycle ends here. To keep the words, review them over the coming days. This lesson\'s ' + L.vocab.length + ' words and phrases are a flashcard deck on the Study page, which brings each card back just before you are likely to forget it. (Spaced review is an addition to Lozanov\'s method, not part of it.)');
+      'The lesson cycle ends here. To keep the words, go over them again in the coming days. This lesson\'s ' + L.vocab.length + ' words and phrases are a flashcard deck on the Study page. (The flashcards are an addition to Lozanov\'s method, not part of it.)');
     var row = el('div', 'fi-row');
     var deck = el('a', 'fi-btn', 'Review the flashcards');
     deck.href = '../study/session.html?topic=' + encodeURIComponent(L.id);
@@ -619,7 +619,7 @@
     sec.appendChild(row);
     sec.appendChild(el('p', 'why', 'A good rhythm: listen to the passive concert again before sleep for a few evenings, and replay the scene in Practice whenever you have ten minutes.'));
     var reset = btn('Start this lesson over', 'fi-icon-btn', function () {
-      if (window.confirm('Clear the ticks for lesson ' + L.n + '? Your flashcard progress is kept.')) { C.resetLesson(L.n); phase = 'role'; go('role'); }
+      if (window.confirm('Clear the ticks for lesson ' + L.n + '?')) { C.resetLesson(L.n); phase = 'role'; go('role'); }
     });
     sec.appendChild(reset);
   }

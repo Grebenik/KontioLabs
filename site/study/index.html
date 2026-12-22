@@ -1,20 +1,19 @@
 <!DOCTYPE html>
 <!-- KONTIO LABS — STUDY: topic picker. Subdirectory depth (../ paths).
-     Spaced-repetition flashcards; progress lives in localStorage ("srs_progress",
-     settings in "srs_settings"). Topics are loaded from topics/manifest.js —
+     Flashcard decks to flip through; nothing is graded or saved. Topics are loaded from topics/manifest.js —
      add a topic file + one manifest line, no HTML edits needed. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Study — Spaced Repetition Flashcards | Kontio Labs</title>
-<meta name="description" content="Free in-browser spaced repetition flashcards from Kontio Labs. Pick a topic, review cards due today, and let the SM-2 algorithm schedule your next review. No account needed.">
+<title>Study — Flashcards | Kontio Labs</title>
+<meta name="description" content="In-browser flashcard decks from Kontio Labs. Pick a topic and flip through the cards. No account needed.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://kontiolabs.com/study/">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16" type="image/x-icon">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="Study — Spaced Repetition Flashcards | Kontio Labs">
-<meta property="og:description" content="Free in-browser spaced repetition flashcards. No account, progress saved on your device.">
+<meta property="og:title" content="Study — Flashcards | Kontio Labs">
+<meta property="og:description" content="In-browser flashcard decks. Pick a topic and flip through the cards. No account needed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kontiolabs.com/study/">
 <meta property="og:site_name" content="Kontio Labs">
@@ -47,30 +46,19 @@
   <main id="main-content">
 
     <h1 class="section-title">Study</h1>
-    <p class="section-lead">Spaced repetition flashcards, right in your browser. Pick a topic to review the cards due today. The SM-2 algorithm schedules each card's next review, and your progress is saved privately on this device.</p>
+    <p class="section-lead">Flashcards, right in your browser. Pick a topic and flip through its cards at your own pace.</p>
 
     <div class="howto-panel">
       <h2 class="howto-title">New here? Here's how it works</h2>
       <div class="howto-grid">
-        <div class="howto-step"><span class="howto-num">1</span><div><strong>Pick a topic</strong><p>Choose a deck below and click it to start today's session.</p></div></div>
-        <div class="howto-step"><span class="howto-num">2</span><div><strong>Flip the card</strong><p>Read the question, then tap the card (or press Space) to reveal the answer.</p></div></div>
-        <div class="howto-step"><span class="howto-num">3</span><div><strong>Rate yourself honestly</strong><p>Again / Hard / Good / Easy: your answer decides when you'll see that card again.</p></div></div>
-        <div class="howto-step"><span class="howto-num">4</span><div><strong>Come back daily</strong><p>New cards are capped per day (set the limit below); due reviews queue up on their own.</p></div></div>
+        <div class="howto-step"><span class="howto-num">1</span><div><strong>Pick a topic</strong><p>Choose a deck below to open it.</p></div></div>
+        <div class="howto-step"><span class="howto-num">2</span><div><strong>Flip the card</strong><p>Read the front, then tap the card (or press Space) to see the back.</p></div></div>
+        <div class="howto-step"><span class="howto-num">3</span><div><strong>Move through the deck</strong><p>Use Previous and Next (or the arrow keys), or jump to the first or last card.</p></div></div>
       </div>
-      <p class="howto-note">Want to review the whole deck instead of just what's due? Switch to <strong>All cards</strong> inside any session. Progress is saved only on this device and browser. Nothing is uploaded.</p>
+      <p class="howto-note">Nothing is graded and nothing leaves your browser.</p>
     </div>
 
     <p class="callout-box">Learning Finnish? Try the <a href="../finnish/index.html">Finnish story course</a> built on Lozanov's method. Each lesson's words also appear below as a deck in the Finnish group.</p>
-
-    <div id="storage-warning" class="srs-storage-warning" hidden>
-      <strong>Heads up:</strong> your browser is blocking local storage (private browsing?). You can still study, but progress won't be saved between visits.
-    </div>
-
-    <div class="srs-settings">
-      <label for="new-per-day"><strong>New cards per day</strong> (per topic)</label>
-      <input type="number" id="new-per-day" min="0" max="500" step="5" inputmode="numeric">
-      <span class="srs-settings-hint">Large decks introduce this many unseen cards each day, on top of scheduled reviews.</span>
-    </div>
 
     <div id="topic-grid" class="topic-groups" aria-live="polite">
       <p class="section-lead">Loading topics…</p>
@@ -97,20 +85,6 @@
 (function () {
   'use strict';
 
-  if (!SRS.storageAvailable) {
-    document.getElementById('storage-warning').hidden = false;
-  }
-
-  /* Settings: new cards per day */
-  var newPerDayInput = document.getElementById('new-per-day');
-  newPerDayInput.value = SRS.getSettings().newPerDay;
-  newPerDayInput.addEventListener('change', function () {
-    var v = Math.max(0, Math.min(500, parseInt(newPerDayInput.value, 10) || 0));
-    newPerDayInput.value = v;
-    SRS.saveSettings({ newPerDay: v });
-    renderTopics();
-  });
-
   function el(tag, className, text) {
     var e = document.createElement(tag);
     if (className) e.className = className;
@@ -119,47 +93,18 @@
   }
 
   function buildTopicCard(topic) {
-    var stats = SRS.topicStats(topic);
-    var card = el('a', 'topic-card' + (stats.due === 0 ? ' all-done' : ''));
+    var card = el('a', 'topic-card');
     card.href = 'session.html?topic=' + encodeURIComponent(topic.id);
 
     card.appendChild(el('div', 'topic-name', topic.name));
     card.appendChild(el('div', 'topic-desc', topic.description || ''));
 
     var statRow = el('div', 'topic-stats');
-    statRow.appendChild(el('span', 'topic-stat', stats.total + ' cards'));
-    statRow.appendChild(el('span', 'topic-stat due', stats.due + ' due today'));
-    statRow.appendChild(el('span', 'topic-stat learned', stats.learned + ' learned'));
-    if (stats.newCards) statRow.appendChild(el('span', 'topic-stat', stats.newCards + ' unseen'));
+    statRow.appendChild(el('span', 'topic-stat', topic.cards.length + ' cards'));
     card.appendChild(statRow);
 
-    var bar = el('div', 'topic-progress');
-    bar.setAttribute('role', 'progressbar');
-    bar.setAttribute('aria-valuemin', '0');
-    bar.setAttribute('aria-valuemax', String(stats.total));
-    bar.setAttribute('aria-valuenow', String(stats.learned));
-    bar.setAttribute('aria-label', topic.name + ': ' + stats.learned + ' of ' + stats.total + ' cards learned');
-    var fill = el('div', 'topic-progress-fill');
-    fill.style.width = (stats.total ? Math.round(stats.learned / stats.total * 100) : 0) + '%';
-    bar.appendChild(fill);
-    card.appendChild(bar);
-
     var footer = el('div', 'topic-card-foot');
-    footer.appendChild(el('span', 'topic-cta',
-      stats.due > 0 ? 'Start studying →' : 'All caught up. Browse deck →'));
-
-    var reset = el('button', 'topic-reset', 'Reset');
-    reset.type = 'button';
-    reset.title = 'Erase saved progress for this topic';
-    reset.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      if (window.confirm('Erase all saved progress for "' + topic.name + '"? This cannot be undone.')) {
-        SRS.resetTopic(topic.id);
-        renderTopics();
-      }
-    });
-    footer.appendChild(reset);
+    footer.appendChild(el('span', 'topic-cta', 'Open deck →'));
     card.appendChild(footer);
 
     return card;

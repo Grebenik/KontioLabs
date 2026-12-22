@@ -1,14 +1,12 @@
 <!DOCTYPE html>
-<!-- KONTIO LABS — STUDY: flashcard session. Subdirectory depth (../ paths).
-     Opened as session.html?topic=<topic-id>.
-     Two modes: "Today" (due cards, SM-2 ratings, Back = previous word, undoing its rating if it had one) and
-     "All cards" (browse whole deck in order; ratings optional).
-     Keys: Space/Enter flip · ←/→ back/next · Home/End first/last · 1–4 rate. -->
+<!-- KONTIO LABS — STUDY: flashcard deck. Subdirectory depth (../ paths).
+     Opened as session.html?topic=<topic-id>. Plain browsing: no grading, no
+     scheduling. Keys: Space/Enter flip · ←/→ previous/next · Home/End first/last. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Study Session | Kontio Labs</title>
-<meta name="description" content="Flashcard review session — spaced repetition study from Kontio Labs.">
+<title>Flashcards | Kontio Labs</title>
+<meta name="description" content="Flip through a flashcard deck from Kontio Labs, right in your browser.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://kontiolabs.com/study/session.html">
 <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16" type="image/x-icon">
@@ -42,81 +40,33 @@
 
     <div class="breadcrumb"><a href="index.html">Study</a><span>›</span><span id="crumb-topic">Session</span></div>
 
-    <div id="storage-warning" class="srs-storage-warning" hidden>
-      <strong>Heads up:</strong> your browser is blocking local storage (private browsing?). You can still study, but progress won't be saved between visits.
-    </div>
-
-    <!-- Active session -->
+    <!-- Deck -->
     <section id="session-view" hidden>
       <div class="session-top">
         <div class="session-topic-name" id="session-topic-name"></div>
         <div class="session-count" id="session-count" aria-live="polite"></div>
       </div>
 
-      <p class="session-howto">Read the question, then tap the card (or press Space) to reveal the answer — then rate how well you knew it. Pressing Next after the answer is shown rates it Good by default; pick Again, Hard, or Easy instead if that's not accurate. Ratings schedule the card's next review; skip or go back anytime with the toolbar below.</p>
-
-      <!-- Mode switch -->
-      <div class="mode-row" role="group" aria-label="Study mode">
-        <button type="button" id="mode-today" class="mode-btn is-active">Today's review</button>
-        <button type="button" id="mode-all" class="mode-btn">All cards</button>
-        <button type="button" id="finish-btn" class="mode-btn finish">Finish &amp; summary</button>
-      </div>
+      <p class="session-howto">Read the front, then tap the card (or press Space) to see the back. Move through the deck with the buttons below.</p>
 
       <button type="button" id="flashcard" class="flashcard" aria-live="polite">
-        <span class="flashcard-side-label" id="card-side-label">Question</span>
+        <span class="flashcard-side-label" id="card-side-label">Front</span>
         <span class="flashcard-text" id="card-text"></span>
         <span class="flashcard-hint" id="card-hint"></span>
       </button>
 
       <!-- Navigation toolbar -->
       <div class="nav-toolbar" role="group" aria-label="Card navigation">
-        <button type="button" id="nav-first" class="nav-btn" title="">⏮<small id="nav-first-label">Day start</small></button>
-        <button type="button" id="nav-back" class="nav-btn" title="">◀<small id="nav-back-label">Previous word</small></button>
-        <button type="button" id="nav-flip" class="nav-btn flip-btn" title="Flip the card (Space / Enter)">🔄<small id="nav-flip-label">Flip</small></button>
-        <button type="button" id="nav-next" class="nav-btn" title="">▶<small id="nav-next-label">Next word</small></button>
-        <button type="button" id="nav-last" class="nav-btn" title="">⏭<small id="nav-last-label">Day end</small></button>
+        <button type="button" id="nav-first" class="nav-btn" title="First card (Home)">⏮<small>First</small></button>
+        <button type="button" id="nav-back" class="nav-btn" title="Previous card (←)">◀<small>Previous</small></button>
+        <button type="button" id="nav-flip" class="nav-btn flip-btn" title="Flip the card (Space / Enter)">🔄<small>Flip</small></button>
+        <button type="button" id="nav-next" class="nav-btn" title="Next card (→)">▶<small>Next</small></button>
+        <button type="button" id="nav-last" class="nav-btn" title="Last card (End)">⏭<small>Last</small></button>
       </div>
 
-      <div class="rating-row" id="rating-row" hidden>
-        <button type="button" class="rating-btn again" data-rating="1">Again <small>&lt; 1 day</small><span class="rating-key">1</span></button>
-        <button type="button" class="rating-btn hard"  data-rating="2">Hard  <small id="hint-hard"></small><span class="rating-key">2</span></button>
-        <button type="button" class="rating-btn good"  data-rating="3">Good  <small id="hint-good"></small><span class="rating-key">3</span></button>
-        <button type="button" class="rating-btn easy"  data-rating="4">Easy  <small id="hint-easy"></small><span class="rating-key">4</span></button>
-      </div>
-
-      <p class="kbd-help">Keyboard: <kbd>Space</kbd>/<kbd>Enter</kbd> flip · <kbd>←</kbd>/<kbd>→</kbd> back / next · <kbd>Home</kbd>/<kbd>End</kbd> start / end · <kbd>1</kbd>–<kbd>4</kbd> rate</p>
+      <p class="kbd-help">Keyboard: <kbd>Space</kbd>/<kbd>Enter</kbd> flip · <kbd>←</kbd>/<kbd>→</kbd> previous / next · <kbd>Home</kbd>/<kbd>End</kbd> first / last</p>
 
       <div id="toast" class="srs-toast" role="status" aria-live="polite" hidden></div>
-    </section>
-
-    <!-- Nothing due -->
-    <section id="empty-view" hidden>
-      <div class="content-card">
-        <h2>You're all caught up 🎉</h2>
-        <p>No cards are due in this topic today (new cards are limited per day — you can raise that on the Study page). You can still browse and review the whole deck; early reviews update each card's schedule.</p>
-        <div class="btn-row">
-          <a href="index.html" class="cta-btn">← Back to topics</a>
-          <button type="button" id="browse-anyway" class="cta-btn-outline">Browse all cards</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Session summary -->
-    <section id="summary-view" hidden>
-      <div class="content-card">
-        <h2>Session complete ✔</h2>
-        <div class="session-summary-stats">
-          <div><div class="summary-stat-val" id="sum-reviewed">0</div><div class="summary-stat-label">Reviews</div></div>
-          <div><div class="summary-stat-val" id="sum-correct">0%</div><div class="summary-stat-label">Correct (Good/Easy)</div></div>
-          <div><div class="summary-stat-val" id="sum-again">0</div><div class="summary-stat-label">Marked Again</div></div>
-        </div>
-        <h3>Next reviews due</h3>
-        <ul class="next-due-list" id="next-due-list"></ul>
-        <div class="btn-row" style="margin-top:16px;">
-          <a href="index.html" class="cta-btn">← Back to topics</a>
-          <button type="button" id="summary-browse" class="cta-btn-outline">Browse all cards</button>
-        </div>
-      </div>
     </section>
 
     <!-- Bad/missing topic id -->
@@ -149,39 +99,18 @@
 (function () {
   'use strict';
 
-  if (!SRS.storageAvailable) {
-    document.getElementById('storage-warning').hidden = false;
-  }
-
-  var views = {
-    session: document.getElementById('session-view'),
-    empty:   document.getElementById('empty-view'),
-    summary: document.getElementById('summary-view'),
-    error:   document.getElementById('error-view')
-  };
-  function show(name) {
-    Object.keys(views).forEach(function (k) { views[k].hidden = (k !== name); });
-  }
-
-  var flashcard  = document.getElementById('flashcard');
-  var sideLabel  = document.getElementById('card-side-label');
-  var cardText   = document.getElementById('card-text');
-  var cardHint   = document.getElementById('card-hint');
-  var ratingRow  = document.getElementById('rating-row');
-  var countLabel = document.getElementById('session-count');
-  var toastEl    = document.getElementById('toast');
+  var sessionView = document.getElementById('session-view');
+  var errorView   = document.getElementById('error-view');
+  var flashcard   = document.getElementById('flashcard');
+  var sideLabel   = document.getElementById('card-side-label');
+  var cardText    = document.getElementById('card-text');
+  var cardHint    = document.getElementById('card-hint');
+  var countLabel  = document.getElementById('session-count');
+  var toastEl     = document.getElementById('toast');
 
   var topic = null;
-  var mode = 'today';        /* 'today' (due queue) | 'all' (browse deck) */
-  var queue = [];            /* today mode: cards remaining; Again requeues */
-  var dayQueueOriginal = []; /* today mode: snapshot for "Day start" restart */
-  var browseIndex = 0;       /* all mode: position in topic.cards */
-  var current = null;
+  var index = 0;
   var flipped = false;
-  var history = [];          /* rated cards, for Back/undo in today mode */
-  var stats = { reviewed: 0, correct: 0, again: 0 };
-  var reviewedIds = {};      /* distinct cards rated, for the summary due list */
-  var ratedCount = {};       /* today mode: times each card was rated this session */
   var toastTimer = null;
 
   function toast(msg) {
@@ -191,277 +120,62 @@
     toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2200);
   }
 
-  /* --- rendering --- */
-  function renderCard(showBack) {
-    flipped = !!showBack;
-    sideLabel.textContent = flipped ? 'Answer' : 'Question';
-    cardText.textContent = flipped ? current.back : current.front;
-    cardHint.textContent = flipped
-      ? 'How well did you remember? (1–4) — or flip back'
-      : 'Tap or press Space / Enter to flip';
+  function render() {
+    var card = topic.cards[index];
+    sideLabel.textContent = flipped ? 'Back' : 'Front';
+    cardText.textContent = flipped ? card.back : card.front;
+    cardHint.textContent = 'Tap or press Space / Enter to flip';
     flashcard.classList.toggle('is-back', flipped);
-    if (flipped) updateIntervalHints();
-    ratingRow.hidden = !flipped;
-    updateStatus();
+    countLabel.textContent = 'Card ' + (index + 1) + ' of ' + topic.cards.length;
   }
 
-  function updateStatus() {
-    if (mode === 'today') {
-      /* A word counts as left until it is rated once, whatever the rating.
-         Words rated Again come back today and are counted as "to repeat". */
-      var pending = current ? queue.concat([current]) : queue;
-      var left = 0, repeat = 0;
-      pending.forEach(function (c) { if (ratedCount[c.id]) repeat++; else left++; });
-      countLabel.textContent = left + ' card' + (left === 1 ? '' : 's') + ' left today' +
-        (repeat ? ' · ' + repeat + ' to repeat' : '') + ' · ' + stats.reviewed + ' reviewed';
-    } else {
-      countLabel.textContent = 'Card ' + (browseIndex + 1) + ' of ' + topic.cards.length;
-    }
+  function go(i) {
+    if (i < 0) { toast('This is the first card'); return; }
+    if (i >= topic.cards.length) { toast('This is the last card'); return; }
+    index = i;
+    flipped = false;
+    render();
   }
 
-  function updateModeUi() {
-    document.getElementById('mode-today').classList.toggle('is-active', mode === 'today');
-    document.getElementById('mode-all').classList.toggle('is-active', mode === 'all');
-    var today = mode === 'today';
-    document.getElementById('nav-first-label').textContent = today ? 'Day start' : 'First';
-    document.getElementById('nav-back-label').textContent  = 'Previous word';
-    document.getElementById('nav-next-label').textContent  = 'Next word';
-    document.getElementById('nav-last-label').textContent  = today ? 'Day end' : 'Last';
-    document.getElementById('nav-first').title = today ? 'Restart today’s session from the beginning (Home)' : 'Jump to the first card (Home)';
-    document.getElementById('nav-back').title  = today ? 'Go to the previous word — undoes its rating if you just answered it (←)' : 'Go to the previous word (←)';
-    document.getElementById('nav-next').title  = 'Go to the next word — rates this one Good if the answer is showing, otherwise skips it for now (→)';
-    document.getElementById('nav-last').title  = today ? 'End today’s section and see the summary (End)' : 'Jump to the last card (End)';
-  }
+  function flip() { flipped = !flipped; render(); }
 
-  /* Show what each rating would schedule, e.g. "4 days". */
-  function updateIntervalHints() {
-    var st = SRS.getCardState(topic.id, current.id);
-    function label(r) {
-      var d = SRS.review(st, r).interval;
-      return d === 1 ? '1 day' : d + ' days';
-    }
-    document.getElementById('hint-hard').textContent = label(2);
-    document.getElementById('hint-good').textContent = label(3);
-    document.getElementById('hint-easy').textContent = label(4);
-  }
-
-  /* --- today (review) mode --- */
-  function startDaySession(cards) {
-    mode = 'today';
-    dayQueueOriginal = cards.slice();
-    queue = cards.slice();
-    /* shuffle so order varies between sessions */
-    for (var i = queue.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = queue[i]; queue[i] = queue[j]; queue[j] = t;
-    }
-    history = [];
-    ratedCount = {};
-    updateModeUi();
-    show('session');
-    nextCardToday();
-  }
-
-  function nextCardToday() {
-    if (!queue.length) { current = null; showSummary(); return; }
-    current = queue.shift();
-    renderCard(false);
-    flashcard.focus();
-  }
-
-  /* --- all-cards (browse) mode --- */
-  function startBrowse(atIndex) {
-    mode = 'all';
-    browseIndex = Math.max(0, Math.min(atIndex || 0, topic.cards.length - 1));
-    current = topic.cards[browseIndex];
-    updateModeUi();
-    show('session');
-    renderCard(false);
-    flashcard.focus();
-  }
-
-  function browseGo(index) {
-    if (index < 0) { toast('Already at the first card'); return; }
-    if (index >= topic.cards.length) { showSummary(); return; }
-    browseIndex = index;
-    current = topic.cards[browseIndex];
-    renderCard(false);
-  }
-
-  /* --- shared actions --- */
-  function flip() {
-    if (!current) return;
-    renderCard(!flipped); /* forward AND back */
-  }
-
-  function rate(rating) {
-    if (!flipped || !current) return;
-    var queueSnapshot = mode === 'today' ? queue.slice() : null;
-    var rec = SRS.applyReview(topic.id, current.id, rating);
-    history.push({ card: current, prevState: rec.prevState, wasNew: rec.wasNew, mode: mode, index: browseIndex, queueSnapshot: queueSnapshot, rated: true, rating: rating });
-
-    stats.reviewed++;
-    if (rating >= 3) stats.correct++;
-    if (rating === 1) stats.again++;
-    reviewedIds[current.id] = true;
-
-    if (mode === 'today') {
-      ratedCount[current.id] = (ratedCount[current.id] || 0) + 1;
-      if (rating === 1) queue.push(current); /* see it again this session */
-      nextCardToday();
-    } else {
-      browseGo(browseIndex + 1);
-    }
-  }
-
-  function goBack() {
-    if (mode === 'all') {
-      /* plain navigation; also undo if the previous card was just rated here */
-      var last = history[history.length - 1];
-      if (last && last.mode === 'all' && last.index === browseIndex - 1) {
-        history.pop();
-        SRS.undoReview(topic.id, last.card.id, last.prevState, last.wasNew);
-        stats.reviewed = Math.max(0, stats.reviewed - 1);
-        toast('Rating undone');
-      }
-      browseGo(browseIndex - 1);
-      return;
-    }
-    /* today mode: step back to the previous word, undoing its rating if it had one */
-    var entry = history.pop();
-    if (!entry || entry.mode !== 'today') {
-      if (entry) history.push(entry);
-      toast('Nothing to undo');
-      return;
-    }
-    if (entry.rated) {
-      SRS.undoReview(topic.id, entry.card.id, entry.prevState, entry.wasNew);
-      stats.reviewed = Math.max(0, stats.reviewed - 1);
-      if (entry.rating >= 3) stats.correct = Math.max(0, stats.correct - 1);
-      if (entry.rating === 1) stats.again = Math.max(0, stats.again - 1);
-      ratedCount[entry.card.id] = Math.max(0, (ratedCount[entry.card.id] || 0) - 1);
-    }
-    queue = entry.queueSnapshot;
-    current = entry.card;
-    renderCard(false);
-    toast(entry.rated ? 'Rating undone' : 'Moved to previous word');
-  }
-
-  function goNext() {
-    if (!current) return;
-    /* answer already revealed: treat "Next" as an implicit Good rating,
-       unless they explicitly pick another level below */
-    if (flipped) { rate(3); return; }
-    if (mode === 'all') { browseGo(browseIndex + 1); return; }
-    /* today mode, question side only: skip without rating; card returns later */
-    if (!queue.length) { toast('This is the only card left — rate it to finish'); return; }
-    history.push({ card: current, mode: mode, queueSnapshot: queue.slice(), rated: false });
-    queue.push(current);
-    nextCardToday();
-  }
-
-  function goFirst() {
-    if (mode === 'all') { browseGo(0); return; }
-    startDaySession(dayQueueOriginal); /* back to the beginning of the day */
-    toast('Restarted today’s session');
-  }
-
-  function goLast() {
-    if (mode === 'all') { browseGo(topic.cards.length - 1); return; }
-    showSummary(); /* end of the day's section */
-  }
-
-  function showSummary() {
-    document.getElementById('sum-reviewed').textContent = stats.reviewed;
-    document.getElementById('sum-correct').textContent =
-      stats.reviewed ? Math.round(stats.correct / stats.reviewed * 100) + '%' : '—';
-    document.getElementById('sum-again').textContent = stats.again;
-
-    /* group rated cards by their next due date */
-    var byDate = {};
-    Object.keys(reviewedIds).forEach(function (cardId) {
-      var st = SRS.getCardState(topic.id, cardId);
-      if (st) byDate[st.dueDate] = (byDate[st.dueDate] || 0) + 1;
-    });
-    var list = document.getElementById('next-due-list');
-    list.textContent = '';
-    Object.keys(byDate).sort().forEach(function (date) {
-      var li = document.createElement('li');
-      var strong = document.createElement('strong');
-      strong.textContent = date;
-      li.appendChild(strong);
-      li.appendChild(document.createTextNode(' — ' + byDate[date] + ' card' + (byDate[date] > 1 ? 's' : '')));
-      list.appendChild(li);
-    });
-    if (!Object.keys(byDate).length) {
-      var none = document.createElement('li');
-      none.textContent = 'No cards rated this session.';
-      list.appendChild(none);
-    }
-    show('summary');
-  }
-
-  /* --- events --- */
   flashcard.addEventListener('click', flip);
   document.getElementById('nav-flip').addEventListener('click', flip);
-  document.getElementById('nav-back').addEventListener('click', goBack);
-  document.getElementById('nav-next').addEventListener('click', goNext);
-  document.getElementById('nav-first').addEventListener('click', goFirst);
-  document.getElementById('nav-last').addEventListener('click', goLast);
-  document.getElementById('finish-btn').addEventListener('click', showSummary);
-
-  document.getElementById('mode-today').addEventListener('click', function () {
-    if (mode === 'today') return;
-    var due = SRS.dueCards(topic);
-    if (due.length) startDaySession(due);
-    else { show('empty'); }
-  });
-  document.getElementById('mode-all').addEventListener('click', function () {
-    if (mode !== 'all') startBrowse(0);
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll('.rating-btn'), function (btn) {
-    btn.addEventListener('click', function () { rate(+btn.getAttribute('data-rating')); });
-  });
+  document.getElementById('nav-back').addEventListener('click', function () { go(index - 1); });
+  document.getElementById('nav-next').addEventListener('click', function () { go(index + 1); });
+  document.getElementById('nav-first').addEventListener('click', function () { go(0); });
+  document.getElementById('nav-last').addEventListener('click', function () { go(topic.cards.length - 1); });
 
   document.addEventListener('keydown', function (e) {
-    if (views.session.hidden) return;
+    if (sessionView.hidden) return;
     var active = document.activeElement;
     if (e.key === ' ' || e.key === 'Enter') {
       /* let Enter/Space activate a focused button normally */
       if (active && active.tagName === 'BUTTON' && active !== flashcard) return;
-      e.preventDefault();
-      flip();
-    } else if (['1', '2', '3', '4'].indexOf(e.key) !== -1) {
-      rate(+e.key);
+      e.preventDefault(); flip();
     } else if (e.key === 'ArrowLeft') {
-      e.preventDefault(); goBack();
+      e.preventDefault(); go(index - 1);
     } else if (e.key === 'ArrowRight') {
-      e.preventDefault(); goNext();
+      e.preventDefault(); go(index + 1);
     } else if (e.key === 'Home') {
-      e.preventDefault(); goFirst();
+      e.preventDefault(); go(0);
     } else if (e.key === 'End') {
-      e.preventDefault(); goLast();
+      e.preventDefault(); go(topic.cards.length - 1);
     }
   });
-
-  document.getElementById('browse-anyway').addEventListener('click', function () { startBrowse(0); });
-  document.getElementById('summary-browse').addEventListener('click', function () { startBrowse(0); });
 
   /* --- boot --- */
   SRS.loadTopics(function () {
     var params = new URLSearchParams(window.location.search);
     topic = SRS.getTopic(params.get('topic'));
-    if (!topic) { show('error'); return; }
+    if (!topic || !topic.cards.length) { errorView.hidden = false; return; }
 
     document.getElementById('crumb-topic').textContent = topic.name;
     document.getElementById('session-topic-name').textContent = topic.name;
-    document.title = topic.name + ' — Study Session | Kontio Labs';
-    document.getElementById('mode-all').textContent = 'All cards (' + topic.cards.length + ')';
-
-    var due = SRS.dueCards(topic);
-    if (due.length) startDaySession(due);
-    else show('empty');
+    document.title = topic.name + ' — Flashcards | Kontio Labs';
+    sessionView.hidden = false;
+    render();
+    flashcard.focus();
   });
 })();
 </script>
