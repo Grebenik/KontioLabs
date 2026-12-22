@@ -168,7 +168,7 @@
   C.speechSupported = !!synth;
   C.hasFinnishVoice = function () { return !!fiVoice; };
 
-  /* Speak one line. opts: rate, volume.
+  /* Speak one line. opts: rate, pitch, volume.
      The voice level scales every line. Calls done() when finished.
      Without a Finnish voice it waits roughly as long as reading would take,
      so concerts still move line by line. A timer backs up onend, which some
@@ -182,7 +182,7 @@
     if (!synth || !fiVoice) return { cancel: function () { finished = true; clearTimeout(guard); } };
     var u = new SpeechSynthesisUtterance(text);
     u.voice = fiVoice; u.lang = fiVoice.lang;
-    u.rate = opts.rate || 1;
+    u.rate = opts.rate || 1; u.pitch = opts.pitch || 1;
     u.volume = (opts.volume == null ? 1 : opts.volume) * audio.voice;
     u.onend = finish; u.onerror = finish;
     synth.speak(u);

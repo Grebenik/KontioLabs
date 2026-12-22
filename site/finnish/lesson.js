@@ -226,7 +226,7 @@
       mark(i);
       onStatus('Line ' + (i + 1) + ' of ' + rows.length);
       var into = opts.intonations ? opts.intonations[i % opts.intonations.length] : {};
-      handle = C.speak(line(i).fi, { rate: into.rate || opts.rate, volume: into.volume }, function () {
+      handle = C.speak(line(i).fi, { rate: into.rate || opts.rate, pitch: into.pitch, volume: into.volume }, function () {
         if (!running) return;
         i++;
         timer = setTimeout(step, opts.pause);
@@ -320,9 +320,8 @@
     var reader = makeReader(t.rows, {
       rate: active ? 0.78 : 0.95,
       pause: active ? 1800 : 700,
-      /* Normal, soft, firm: varied by pace and loudness only. Shifting the
-         pitch of a synthetic voice makes it sound robotic. */
-      intonations: active ? [{ rate: 0.8, volume: 0.85 }, { rate: 0.74, volume: 0.55 }, { rate: 0.77, volume: 1 }] : null,
+      /* Normal, soft, firm: varied by pace, pitch and loudness. */
+      intonations: active ? [{ rate: 0.8 }, { rate: 0.74, pitch: 0.85, volume: 0.6 }, { rate: 0.76, pitch: 1.15, volume: 1 }] : null,
       music: active ? 'classical' : 'baroque',
       musicOn: function () { return musicOn.checked; }
     }, function (s) { status.textContent = s; }, function () {
