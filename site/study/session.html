@@ -181,6 +181,7 @@
   var history = [];          /* rated cards, for Back/undo in today mode */
   var stats = { reviewed: 0, correct: 0, again: 0 };
   var reviewedIds = {};      /* distinct cards rated, for the summary due list */
+  var ratedCount = {};       /* today mode: times each card was rated this session */
   var toastTimer = null;
 
   function toast(msg) {
@@ -206,8 +207,13 @@
 
   function updateStatus() {
     if (mode === 'today') {
-      var left = queue.length + (current ? 1 : 0);
-      countLabel.textContent = left + ' card' + (left === 1 ? '' : 's') + ' left today · ' + stats.reviewed + ' reviewed';
+      /* A word counts as left until it is rated once, whatever the rating.
+         Words rated Again come back today and are counted as "to repeat". */
+      var pending = current ? queue.concat([current]) : queue;
+      var left = 0, repeat = 0;
+      pending.forEach(function (c) { if (ratedCount[c.id]) repeat++; else left++; });
+      countLabel.textContent = left + ' card' + (left === 1 ? '' : 's') + ' left today' +
+        (repeat ? ' · ' + repeat + ' to repeat' : '') + ' · ' + stats.reviewed + ' reviewed';
     } else {
       countLabel.textContent = 'Card ' + (browseIndex + 1) + ' of ' + topic.cards.length;
     }
@@ -250,6 +256,7 @@
       var t = queue[i]; queue[i] = queue[j]; queue[j] = t;
     }
     history = [];
+    ratedCount = {};
     updateModeUi();
     show('session');
     nextCardToday();
@@ -299,6 +306,7 @@
     reviewedIds[current.id] = true;
 
     if (mode === 'today') {
+      ratedCount[current.id] = (ratedCount[current.id] || 0) + 1;
       if (rating === 1) queue.push(current); /* see it again this session */
       nextCardToday();
     } else {
@@ -331,6 +339,7 @@
       stats.reviewed = Math.max(0, stats.reviewed - 1);
       if (entry.rating >= 3) stats.correct = Math.max(0, stats.correct - 1);
       if (entry.rating === 1) stats.again = Math.max(0, stats.again - 1);
+      ratedCount[entry.card.id] = Math.max(0, (ratedCount[entry.card.id] || 0) - 1);
     }
     queue = entry.queueSnapshot;
     current = entry.card;
