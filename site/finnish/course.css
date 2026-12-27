@@ -159,3 +159,19 @@
 .fi-section h3 { font-size: 1.02rem; font-weight: 800; color: var(--navy); margin: 18px 0 6px; }
 .fi-phase h3 { font-size: 1rem; font-weight: 800; color: var(--navy); margin: 18px 0 6px; }
 .fi-section, #steps { scroll-margin-top: 84px; }
+
+/* --- Topic drills (topics.html) --- */
+.fi-meter { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); }
+.fi-meter .bar { flex: 1; max-width: 220px; height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; }
+.fi-meter .bar i { display: block; height: 100%; background: var(--green); }
+.fi-drill-opts { justify-content: space-between; }
+.fi-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.fi-seg .fi-step[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.fi-seg .fi-step:disabled { opacity: 0.45; cursor: default; }
+.fi-drill { margin-top: 14px; }
+.fi-drill .fi-prompt { font-size: 1.3rem; }
+.fi-drill-pair { font-size: 1rem; color: var(--text); margin: 4px 0 12px; }
+.fi-drill-pair strong { color: var(--navy); }
+.fi-tally { margin-top: 10px; }
+
+.fi-btn[hidden] { display: none; }

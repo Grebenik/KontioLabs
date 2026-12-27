@@ -41,6 +41,10 @@ Web Audio (`music.js`), progress is in localStorage key `fi_course`.
 - A new lesson = the file + its path in `FiCourse.files` (`course.js`) + a line in
   `site/study/topics/manifest.js`. Each lesson also registers a flashcard deck
   (`finnish-course-NN`) through `register.js`, which every Study page loads before the manifest.
+- Topic drills ("narrow learning"): `site/finnish/topics.html` + `topics.js`. The learner picks one
+  topic area and drills only that. The `TOPICS` list in `topics.js` maps each area to lessons (word
+  lists and dialogue lines) and poster titles; no Finnish is written there. Renaming a poster title
+  drops its rows from the topic. Progress lives in localStorage `fi_topics`.
 - The Finnish was written without a native-speaker check. Have it proofread before promoting the course.
 
 ## Before / after launch — TODO
